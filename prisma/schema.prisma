@@ -1,0 +1,585 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum LessonType {
+  VIDEO
+  NOTE
+  LIVE
+  FILE
+}
+
+enum PlacementStatus {
+  OPEN_TO_WORK
+  INTERNING
+  PLACED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  DEMO_BOOKED
+  ENROLLED
+  LOST
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String?
+  image        String?
+  role         Role     @default(STUDENT)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  studentProfile    StudentProfile?
+  instructorProfile InstructorProfile?
+  enrollments       Enrollment[]
+  lessonProgress    LessonProgress[]
+  submissions       Submission[]
+  quizAttempts      QuizAttempt[]
+  attendances       Attendance[]
+  payments          Payment[]
+  certificates      Certificate[]
+  jobApplications   JobApplication[]
+  assignedLeads     Lead[]              @relation("AssignedCounsellor")
+  leadNotes         LeadNote[]
+  tickets           Ticket[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+}
+
+model StudentProfile {
+  id                String          @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String          @unique @db.ObjectId
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug              String          @unique
+  batchCode         String
+  batchId           String?         @db.ObjectId
+  batch             Batch?          @relation(fields: [batchId], references: [id])
+  photo             String?
+  bio               String?
+  city              String          @default("Patna")
+  skills            String[]
+  projectsJson      String?
+  socialsJson       String?
+  isPublic          Boolean         @default(true)
+  approved          Boolean         @default(true)
+  placementStatus   PlacementStatus @default(OPEN_TO_WORK)
+  streakDays        Int             @default(0)
+  points            Int             @default(0)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  placements        Placement[]
+}
+
+model InstructorProfile {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String   @unique @db.ObjectId
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug             String   @unique
+  title            String
+  photo            String?
+  bio              String
+  experienceYears  Int      @default(5)
+  specialties      String[]
+  companiesWorked  String[]
+  timelineJson     String?
+  studentsMentored Int      @default(500)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  courses          Course[]
+  batches          Batch[]
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  name        String
+  description String
+  seoTitle    String?
+  seoDesc     String?
+  createdAt   DateTime @default(now())
+  courses     Course[]
+}
+
+model Course {
+  id              String             @id @default(auto()) @map("_id") @db.ObjectId
+  slug            String             @unique
+  title           String
+  shortDesc       String
+  longDesc        String
+  level           String             @default("Beginner")
+  mode            String             @default("Offline + Live")
+  duration        String
+  price           Int
+  discountPrice   Int?
+  emiInfo         String?
+  seatsTotal      Int                @default(30)
+  seatsFilled     Int                @default(22)
+  tools           String[]
+  outcomes        String[]
+  projects        String[]
+  seoTitle        String?
+  seoDesc         String?
+  status          CourseStatus       @default(PUBLISHED)
+  featured        Boolean            @default(false)
+  rating          Float              @default(4.9)
+  categoryId      String             @db.ObjectId
+  category        Category           @relation(fields: [categoryId], references: [id])
+  instructorId    String?            @db.ObjectId
+  instructor      InstructorProfile? @relation(fields: [instructorId], references: [id])
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  modules         Module[]
+  batches         Batch[]
+  enrollments     Enrollment[]
+  assignments     Assignment[]
+  quizzes         Quiz[]
+  certificates    Certificate[]
+}
+
+model Module {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  courseId  String   @db.ObjectId
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title     String
+  duration  String   @default("2 Weeks")
+  order     Int
+  lessons   Lesson[]
+}
+
+model Lesson {
+  id            String           @id @default(auto()) @map("_id") @db.ObjectId
+  moduleId      String           @db.ObjectId
+  module        Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title         String
+  type          LessonType       @default(VIDEO)
+  videoUrl      String?
+  content       String?
+  resourceUrl   String?
+  duration      String           @default("25 min")
+  order         Int
+  isFreePreview Boolean          @default(false)
+  progress      LessonProgress[]
+}
+
+model Batch {
+  id           String             @id @default(auto()) @map("_id") @db.ObjectId
+  code         String             @unique
+  name         String
+  courseId     String             @db.ObjectId
+  course       Course             @relation(fields: [courseId], references: [id])
+  instructorId String?            @db.ObjectId
+  instructor   InstructorProfile? @relation(fields: [instructorId], references: [id])
+  mode         String             @default("Offline + Live")
+  schedule     String
+  startDate    DateTime
+  capacity     Int                @default(30)
+  liveLink     String?
+  createdAt    DateTime           @default(now())
+
+  students     StudentProfile[]
+  enrollments  Enrollment[]
+  attendances  Attendance[]
+}
+
+model Enrollment {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String    @db.ObjectId
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId    String    @db.ObjectId
+  course      Course    @relation(fields: [courseId], references: [id])
+  batchId     String?   @db.ObjectId
+  batch       Batch?    @relation(fields: [batchId], references: [id])
+  status      String    @default("ACTIVE")
+  progressPct Int       @default(0)
+  enrolledAt  DateTime  @default(now())
+
+  @@unique([userId, courseId])
+}
+
+model LessonProgress {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String   @db.ObjectId
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean  @default(false)
+  watchedSecs Int      @default(0)
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+}
+
+model Assignment {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  courseId    String       @db.ObjectId
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  dueDate     DateTime
+  maxMarks    Int          @default(100)
+  createdAt   DateTime     @default(now())
+  submissions Submission[]
+}
+
+model Submission {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  assignmentId String     @db.ObjectId
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  userId       String     @db.ObjectId
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionUrl String
+  notes        String?
+  marks        Int?
+  feedback     String?
+  status       String     @default("SUBMITTED")
+  submittedAt  DateTime   @default(now())
+}
+
+model Quiz {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  courseId     String        @db.ObjectId
+  course       Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  durationMins Int           @default(20)
+  passingPct   Int           @default(60)
+  questions    Question[]
+  attempts     QuizAttempt[]
+}
+
+model Question {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  quizId        String   @db.ObjectId
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  prompt        String
+  options       String[]
+  correctIndex  Int
+  explanation   String?
+}
+
+model QuizAttempt {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  quizId      String   @db.ObjectId
+  quiz        Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scorePct    Int
+  passed      Boolean
+  answersJson String
+  attemptedAt DateTime @default(now())
+}
+
+model Attendance {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  batchId   String   @db.ObjectId
+  batch     Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  date      DateTime
+  present   Boolean  @default(true)
+  remarks   String?
+}
+
+model Payment {
+  id                String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String        @db.ObjectId
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseSlug        String
+  amount            Int
+  currency          String        @default("INR")
+  planType          String        @default("FULL")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+
+  installments      Installment[]
+  invoice           Invoice?
+}
+
+model Installment {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  paymentId String    @db.ObjectId
+  payment   Payment   @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  number    Int
+  amount    Int
+  dueDate   DateTime
+  paidAt    DateTime?
+  status    String    @default("DUE")
+}
+
+model Invoice {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  paymentId     String   @unique @db.ObjectId
+  payment       Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  invoiceNumber String   @unique
+  pdfUrl        String?
+  issuedAt      DateTime @default(now())
+}
+
+model Certificate {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  certificateId String   @unique
+  userId        String   @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId      String   @db.ObjectId
+  course        Course   @relation(fields: [courseId], references: [id])
+  grade         String   @default("A+")
+  qrDataUrl     String?
+  pdfUrl        String?
+  issuedAt      DateTime @default(now())
+}
+
+model Company {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  name       String      @unique
+  sector     String
+  city       String      @default("Patna")
+  website    String?
+  logoUrl    String?
+  jobs       Job[]
+  placements Placement[]
+}
+
+model Job {
+  id           String           @id @default(auto()) @map("_id") @db.ObjectId
+  companyId    String           @db.ObjectId
+  company      Company          @relation(fields: [companyId], references: [id])
+  title        String
+  location     String
+  salaryRange  String
+  mode         String           @default("Full-Time")
+  skills       String[]
+  description  String
+  isActive     Boolean          @default(true)
+  postedAt     DateTime         @default(now())
+  applications JobApplication[]
+}
+
+model JobApplication {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  jobId     String   @db.ObjectId
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resumeUrl String?
+  status    String   @default("APPLIED")
+  appliedAt DateTime @default(now())
+}
+
+model Placement {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  studentProfileId String         @db.ObjectId
+  studentProfile   StudentProfile @relation(fields: [studentProfileId], references: [id])
+  companyId        String         @db.ObjectId
+  company          Company        @relation(fields: [companyId], references: [id])
+  role             String
+  packageLpa       String
+  placedDate       String
+  batchYear        Int            @default(2026)
+  featured         Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  role      String
+  company   String?
+  course    String
+  rating    Int      @default(5)
+  quote     String
+  photo     String?
+  videoUrl  String?
+  approved  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Lead {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  phone        String
+  email        String?
+  course       String?
+  city         String?    @default("Patna")
+  source       String     @default("WEBSITE")
+  message      String?
+  preferredSlot String?
+  status       LeadStatus @default(NEW)
+  assignedToId String?    @db.ObjectId
+  assignedTo   User?      @relation("AssignedCounsellor", fields: [assignedToId], references: [id])
+  followUpAt   DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  notes        LeadNote[]
+}
+
+model LeadNote {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  leadId    String   @db.ObjectId
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  authorId  String?  @db.ObjectId
+  author    User?    @relation(fields: [authorId], references: [id])
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model BlogCategory {
+  id    String     @id @default(auto()) @map("_id") @db.ObjectId
+  slug  String     @unique
+  name  String
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String       @unique
+  title       String
+  excerpt     String
+  content     String
+  coverImage  String?
+  authorName  String
+  authorRole  String       @default("Lead Mentor")
+  readTime    String       @default("6 min read")
+  tags        String[]
+  published   Boolean      @default(true)
+  publishedAt DateTime     @default(now())
+  categoryId  String       @db.ObjectId
+  category    BlogCategory @relation(fields: [categoryId], references: [id])
+  seoTitle    String?
+  seoDesc     String?
+}
+
+model Event {
+  id            String              @id @default(auto()) @map("_id") @db.ObjectId
+  slug          String              @unique
+  title         String
+  description   String
+  dateLabel     String
+  mode          String              @default("Patna Campus + Live")
+  speaker       String
+  seatsLeft     Int                 @default(18)
+  registrations EventRegistration[]
+}
+
+model EventRegistration {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventId   String   @db.ObjectId
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  email     String
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  category  String
+  mediaUrl  String
+  mediaType String   @default("IMAGE")
+  createdAt DateTime @default(now())
+}
+
+model Resource {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  title       String
+  description String
+  category    String
+  fileUrl     String
+  downloads   Int      @default(120)
+}
+
+model Ticket {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   String
+  category  String
+  message   String
+  status    String   @default("OPEN")
+  reply     String?
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?  @db.ObjectId
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  channel   String   @default("IN_APP")
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SeoPage {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  path        String   @unique
+  title       String
+  description String
+  keywords    String[]
+  ogImage     String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Redirect {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  fromPath  String   @unique
+  toPath    String
+  permanent Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model SiteSetting {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?  @db.ObjectId
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+}

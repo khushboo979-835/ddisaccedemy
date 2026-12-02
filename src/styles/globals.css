@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fffbf7;
+  --surface: #ffffff;
+  --soft: #fff3e8;
+  --primary: #f97316;
+  --primary-dark: #c2410c;
+  --ink: #0f172a;
+  --muted: #475569;
+  --teal: #14b8a6;
+  --violet: #7c3aed;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --border: #f1e4d6;
+  --radius-card: 1.5rem;
+  --radius-hero: 2rem;
+  --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(249, 115, 22, 0.08);
+  --shadow-elevated: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(249, 115, 22, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-ink: var(--ink);
+  --color-teal: var(--teal);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-stat {
+  font-family: var(--font-space), ui-monospace, monospace;
+}
+
+.glass-nav {
+  background: rgba(255, 251, 247, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(241, 228, 214, 0.85);
+}
+
+.soft-shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.elevated-shadow {
+  box-shadow: var(--shadow-elevated);
+}
+
+.mesh-gradient {
+  background-image:
+    radial-gradient(at 14% 18%, rgba(249, 115, 22, 0.16) 0px, transparent 52%),
+    radial-gradient(at 86% 12%, rgba(124, 58, 237, 0.12) 0px, transparent 48%),
+    radial-gradient(at 78% 82%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+    radial-gradient(at 20% 85%, rgba(255, 243, 232, 0.9) 0px, transparent 55%);
+}
+
+.grain-bg {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Rotating conic gradient border for EliteProgramCard */
+@keyframes conic-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-conic-spin {
+  animation: conic-spin 6s linear infinite;
+}
+
+/* 3D card flip helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
