@@ -16,7 +16,7 @@ export interface LocalSeoPageConfig {
 }
 
 const sharedAreas =
-  "Students regularly join our Boring Road Crossing campus from Kankarbagh, Patliputra Colony, Bailey Road, Rajendra Nagar, Phulwari Sharif, Danapur, and Kurji, as well as live online across Gaya, Muzaffarpur, Bhagalpur, and Darbhanga.";
+  "Students regularly join our Chitragupta Nagar campus from Kankarbagh, Patliputra Colony, Bailey Road, Rajendra Nagar, Phulwari Sharif, Danapur, and Kurji, as well as live online across Gaya, Muzaffarpur, Bhagalpur, and Darbhanga.";
 
 export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
   "digital-marketing-course-in-patna": {
@@ -46,7 +46,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
         heading: "Why Choose DDIS Academy for a Digital Marketing Course in Patna?",
         paragraphs: [
           "Patna's business landscape has evolved rapidly. Educational institutes, hospitals, retail chains, real-estate developers, and fast-growing D2C brands across Bihar now rely heavily on measurable digital acquisition rather than traditional print or hoardings alone. Yet most generic training centers in the city still teach outdated slide decks without live campaign budgets or modern AI tools.",
-          "DDIS Academy bridges this gap with a practitioner-built curriculum taught by mentors who have managed crores in real ad spend across Razorpay, Nykaa, Schbang, and PhysicsWallah. Every concept you learn in our Boring Road smart classrooms is immediately applied to live websites, real Google Ads accounts, and active Meta Business Manager funnels.",
+          "DDIS Academy bridges this gap with a practitioner-built curriculum taught by mentors who have managed crores in real ad spend across Razorpay, Nykaa, Schbang, and PhysicsWallah. Every concept you learn in our Chitragupta Nagar smart classrooms is immediately applied to live websites, real Google Ads accounts, and active Meta Business Manager funnels.",
           `${sharedAreas} Whether you prefer morning, afternoon, or weekend hybrid batches, our structured LMS keeps every class recording, assignment rubric, and project brief accessible 24/7.`,
         ],
       },
@@ -72,7 +72,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
       },
       {
         question: "Where is DDIS Academy located in Patna?",
-        answer: "Our campus is at 3rd Floor, Maa Sharda Complex, Boring Road Crossing, Patna 800001—easily reachable from Kankarbagh, Bailey Road, Patliputra, and Danapur.",
+        answer: "Our campus is at Sudha Milk Parlor, 3rd Floor, Mahatma Gandhi Nagar, Chitragupta Nagar, Patna 800026—easily reachable from Kankarbagh, Rajendra Nagar, Bailey Road, and Danapur.",
       },
       {
         question: "Do I get placement support after completing the course?",
@@ -88,7 +88,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
       },
       {
         question: "Is there a free demo class available?",
-        answer: "Yes, book a free demo class online or visit our Boring Road center before enrolling.",
+        answer: "Yes, book a free demo class online or visit our Chitragupta Nagar center before enrolling.",
       },
       {
         question: "What certifications are included?",
@@ -149,7 +149,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
       { question: "Do I need coding knowledge for this AI course in Patna?", answer: "No coding is required. Everything is taught through no-code visual workflows and structured prompting." },
       { question: "Who should join this AI program?", answer: "Students, digital marketers, agency freelancers, teachers, and business owners in Patna looking to 10x productivity." },
       { question: "Will I build live projects?", answer: "Yes, you deploy at least 2 end-to-end AI automation workflows and a full AI creative campaign." },
-      { question: "Are classes offline in Patna?", answer: "Yes, offline labs are held at Boring Road Crossing, Patna alongside live hybrid Zoom access." },
+      { question: "Are classes offline in Patna?", answer: "Yes, offline labs are held at Chitragupta Nagar, Patna alongside live hybrid Zoom access." },
       { question: "Do I receive a certificate?", answer: "Yes, a QR-verifiable DDIS Academy AI & Automation certificate upon capstone submission." },
       { question: "Can I combine this with Digital Marketing?", answer: "Yes! Our Elite and Master programs bundle this complete AI track inside." },
       { question: "What is the batch size?", answer: "Capped at 25 learners per cohort for personal mentor review." },
@@ -285,7 +285,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
       { question: "Can beginners join?", answer: "Yes, we start from account setup to advanced scaling." },
       { question: "Is live budget practice included?", answer: "Yes, in guided cohort labs." },
       { question: "Do you help with jobs?", answer: "Yes, Meta media buyers are in high demand at agencies." },
-      { question: "Where is the campus?", answer: "Boring Road Crossing, Patna." },
+      { question: "Where is the campus?", answer: "Chitragupta Nagar, Patna." },
     ],
   },
   "social-media-marketing-course-in-patna": {
@@ -366,7 +366,7 @@ export const PATNA_SEO_PAGES: Record<string, LocalSeoPageConfig> = {
       { question: "Which software is taught?", answer: "Canva Pro, Figma, Photoshop essentials, and Midjourney AI." },
       { question: "What is the course fee in Patna?", answer: "₹10,999 for 8 weeks." },
       { question: "Will I build a portfolio?", answer: "Yes, you graduate with 15+ brand & ad creative case studies." },
-      { question: "Are lab systems available?", answer: "Bring your laptop or use our Boring Road campus workstations." },
+      { question: "Are lab systems available?", answer: "Bring your laptop or use our Chitragupta Nagar campus workstations." },
       { question: "Can marketers join to design their own ads?", answer: "Yes, it is tailored for both aspiring designers and performance marketers." },
       { question: "Is placement support offered?", answer: "Yes, through DDIS Placement Cell & agency network." },
       { question: "Can I attend a demo class?", answer: "Yes, book your free session anytime." },

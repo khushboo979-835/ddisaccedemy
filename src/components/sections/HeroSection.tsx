@@ -32,7 +32,7 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               className="flex flex-wrap items-center gap-2.5"
             >
               <Badge variant="default">
-                <MapPin className="h-3.5 w-3.5" /> Boring Road, Patna • Classroom + Live
+                <MapPin className="h-3.5 w-3.5" /> Chitragupta Nagar, Patna • Classroom + Live
               </Badge>
               <Badge variant="violet">
                 <Sparkles className="h-3.5 w-3.5" /> AI-First 2026 Curriculum
@@ -45,7 +45,7 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               transition={{ duration: 0.55, delay: 0.08 }}
               className="mt-5 text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-[54px] lg:leading-[1.08]"
             >
-              Best <span className="text-[#F97316]">AI &amp; Digital Marketing</span> Course in Patna
+              Best <span className="text-[#0057E7]">AI &amp; Digital Marketing</span> Course in Patna
             </motion.h1>
 
             <motion.p
@@ -54,10 +54,12 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               transition={{ duration: 0.55, delay: 0.16 }}
               className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg"
             >
-              Master SEO, Google Ads, Meta Ads, Performance Marketing &amp; Generative AI tools with{" "}
-              <strong className="text-[#0F172A]">live ad-budget projects</strong>, a{" "}
-              <strong className="text-[#0F172A]">guaranteed agency internship</strong>, and{" "}
-              <strong className="text-[#0F172A]">100% placement support</strong> at DDIS Academy, Patna.
+              At <strong className="text-[#0F172A]">Digital Developer Infinite Solution Academy (DDIS)</strong>,{" "}
+              <em>Learn • Develop • Grow</em> across Digital Marketing, Web Development, Graphic Designing,
+              Video Editing &amp; Content Creation with{" "}
+              <strong className="text-[#0F172A]">live ad-budget projects</strong>,{" "}
+              <strong className="text-[#0F172A]">internship</strong>, and{" "}
+              <strong className="text-[#0F172A]">100% placement support</strong>.
             </motion.p>
 
             {/* CTAs */}
@@ -77,12 +79,12 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
 
               {onOpenBrochure ? (
                 <Button size="lg" variant="outline" onClick={onOpenBrochure}>
-                  <Download className="h-4 w-4 text-[#F97316]" /> Download Brochure
+                  <Download className="h-4 w-4 text-[#0057E7]" /> Download Brochure
                 </Button>
               ) : (
                 <Link href="/courses">
                   <Button size="lg" variant="outline">
-                    <Download className="h-4 w-4 text-[#F97316]" /> Explore Syllabus
+                    <Download className="h-4 w-4 text-[#0057E7]" /> Explore Syllabus
                   </Button>
                 </Link>
               )}
@@ -113,7 +115,7 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="relative rounded-[32px] border border-[#F1E4D6] bg-white p-5 elevated-shadow"
+              className="relative rounded-[32px] border border-[#D9E5F7] bg-white p-5 elevated-shadow"
             >
               <div className="overflow-hidden rounded-[24px]">
                 <Image
@@ -130,10 +132,10 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-5 -left-4 rounded-2xl border border-[#F1E4D6] bg-white px-4 py-3 soft-shadow"
+                className="absolute -top-5 -left-4 rounded-2xl border border-[#D9E5F7] bg-white px-4 py-3 soft-shadow"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF3E8] text-[#F97316]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#0057E7]">
                     <Users className="h-4 w-4" />
                   </div>
                   <div>
@@ -146,7 +148,7 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-5 -right-3 rounded-2xl border border-[#F1E4D6] bg-white px-4 py-3 soft-shadow"
+                className="absolute -bottom-5 -right-3 rounded-2xl border border-[#D9E5F7] bg-white px-4 py-3 soft-shadow"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#16A34A]/15 text-[#16A34A]">
@@ -159,14 +161,14 @@ export function HeroSection({ onOpenBrochure }: { onOpenBrochure?: () => void })
                 </div>
               </motion.div>
 
-              <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] px-4 py-3">
+              <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-[#7C3AED]" />
+                  <Award className="h-5 w-5 text-[#1D4ED8]" />
                   <span className="text-xs font-bold text-[#0F172A]">
                     Next Patna Batch Starts Monday
                   </span>
                 </div>
-                <span className="font-stat rounded-full bg-[#F97316] px-2.5 py-1 text-[11px] font-bold text-white">
+                <span className="font-stat rounded-full bg-[#0057E7] px-2.5 py-1 text-[11px] font-bold text-white">
                   4 Seats Left
                 </span>
               </div>

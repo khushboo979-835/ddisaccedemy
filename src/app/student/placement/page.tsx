@@ -26,7 +26,7 @@ const JOBS = [
     id: "j3",
     company: "PatnaMart Digital",
     role: "Social Media & Reels Strategist",
-    location: "Boring Road, Patna",
+    location: "Chitragupta Nagar, Patna",
     salary: "₹3.6 – ₹4.5 LPA",
     skills: ["Instagram", "Canva AI", "CapCut"],
   },
@@ -48,12 +48,12 @@ export default function StudentPlacementHubPage() {
           return (
             <div
               key={job.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow"
             >
               <div>
-                <p className="text-xs font-bold uppercase text-[#7C3AED]">{job.company}</p>
+                <p className="text-xs font-bold uppercase text-[#1D4ED8]">{job.company}</p>
                 <h3 className="mt-1 text-lg font-bold text-[#0F172A] flex items-center gap-2">
-                  <Briefcase className="h-4 w-4 text-[#F97316]" /> {job.role}
+                  <Briefcase className="h-4 w-4 text-[#0057E7]" /> {job.role}
                 </h3>
                 <p className="mt-1 text-xs text-[#64748B] flex items-center gap-2">
                   <MapPin className="h-3.5 w-3.5" /> {job.location} •{" "}

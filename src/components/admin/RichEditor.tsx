@@ -27,12 +27,12 @@ export function RichEditor({
   if (!editor) return null;
 
   return (
-    <div className="rounded-2xl border border-[#F1E4D6] bg-white overflow-hidden">
-      <div className="flex flex-wrap gap-1 border-b border-[#F1E4D6] bg-[#FFFBF7] p-2">
+    <div className="rounded-2xl border border-[#D9E5F7] bg-white overflow-hidden">
+      <div className="flex flex-wrap gap-1 border-b border-[#D9E5F7] bg-[#F8FAFF] p-2">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className="rounded-lg p-2 hover:bg-[#FFF3E8] cursor-pointer"
+          className="rounded-lg p-2 hover:bg-[#EAF2FF] cursor-pointer"
           aria-label="Bold"
         >
           <Bold className="h-4 w-4" />
@@ -40,7 +40,7 @@ export function RichEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className="rounded-lg p-2 hover:bg-[#FFF3E8] cursor-pointer"
+          className="rounded-lg p-2 hover:bg-[#EAF2FF] cursor-pointer"
           aria-label="Italic"
         >
           <Italic className="h-4 w-4" />
@@ -48,7 +48,7 @@ export function RichEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-          className="rounded-lg p-2 hover:bg-[#FFF3E8] cursor-pointer"
+          className="rounded-lg p-2 hover:bg-[#EAF2FF] cursor-pointer"
           aria-label="Heading 2"
         >
           <Heading2 className="h-4 w-4" />
@@ -56,7 +56,7 @@ export function RichEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className="rounded-lg p-2 hover:bg-[#FFF3E8] cursor-pointer"
+          className="rounded-lg p-2 hover:bg-[#EAF2FF] cursor-pointer"
           aria-label="Bullet list"
         >
           <List className="h-4 w-4" />

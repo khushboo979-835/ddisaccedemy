@@ -47,8 +47,8 @@ export default async function ProgramDetailPage({
   const faqs = getFaqs();
 
   return (
-    <div className="bg-[#FFFBF7]">
-      <section className="mesh-gradient border-b border-[#F1E4D6] py-12">
+    <div className="bg-[#F8FAFF]">
+      <section className="mesh-gradient border-b border-[#D9E5F7] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -73,7 +73,7 @@ export default async function ProgramDetailPage({
                 {program.outcomes.map((role) => (
                   <span
                     key={role}
-                    className="rounded-xl border border-[#F1E4D6] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A]"
+                    className="rounded-xl border border-[#D9E5F7] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A]"
                   >
                     Target Role: {role}
                   </span>
@@ -111,9 +111,9 @@ export default async function ProgramDetailPage({
             {program.phases.map((p) => (
               <div
                 key={p.phase}
-                className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow"
+                className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow"
               >
-                <span className="font-stat text-xs font-bold uppercase tracking-widest text-[#F97316]">
+                <span className="font-stat text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                   {p.phase} • {p.duration}
                 </span>
                 <h3 className="mt-2 text-xl font-extrabold text-[#0F172A]">{p.title}</h3>

@@ -17,7 +17,7 @@ export default async function AlumniPage() {
   const placedStudents = students.filter((s) => s.placementStatus === "PLACED");
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Alumni", href: "/alumni" }]} />
         <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">

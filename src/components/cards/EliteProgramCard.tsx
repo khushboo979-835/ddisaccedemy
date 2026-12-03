@@ -15,10 +15,10 @@ export function EliteProgramCard({ program }: { program: ProgramData }) {
       {isRecommended ? (
         <div
           aria-hidden="true"
-          className="animate-conic-spin pointer-events-none absolute -inset-[120%] bg-[conic-gradient(from_0deg,#F97316,#7C3AED,#14B8A6,#F97316)]"
+          className="animate-conic-spin pointer-events-none absolute -inset-[120%] bg-[conic-gradient(from_0deg,#0057E7,#1D4ED8,#0284C7,#0057E7)]"
         />
       ) : (
-        <div aria-hidden="true" className="absolute inset-0 bg-[#F1E4D6]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#D9E5F7]" />
       )}
 
       <div className="relative flex h-full flex-col justify-between rounded-[30px] bg-white p-7 sm:p-8">
@@ -36,7 +36,7 @@ export function EliteProgramCard({ program }: { program: ProgramData }) {
           <h3 className="mt-4 text-2xl font-extrabold text-[#0F172A]">{program.name}</h3>
           <p className="mt-2 text-sm text-[#475569]">{program.tagline}</p>
 
-          <div className="mt-6 flex items-baseline gap-3 rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-4">
+          <div className="mt-6 flex items-baseline gap-3 rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-4">
             <div>
               <span className="font-stat text-3xl font-extrabold text-[#0F172A]">
                 {formatCurrency(program.discountPrice)}
@@ -44,7 +44,7 @@ export function EliteProgramCard({ program }: { program: ProgramData }) {
               <span className="ml-2 text-sm text-[#94A3B8] line-through">
                 {formatCurrency(program.price)}
               </span>
-              <p className="mt-0.5 text-xs font-semibold text-[#14B8A6]">
+              <p className="mt-0.5 text-xs font-semibold text-[#0284C7]">
                 No-cost EMI from {formatCurrency(program.emiMonthly)}/month
               </p>
             </div>
@@ -65,7 +65,7 @@ export function EliteProgramCard({ program }: { program: ProgramData }) {
             href={`/programs/${program.slug}`}
             className={`inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold transition-all ${
               isRecommended
-                ? "bg-[#F97316] text-white shadow-[0_10px_25px_-8px_rgba(249,115,22,0.55)] hover:bg-[#C2410C]"
+                ? "bg-[#0057E7] text-white shadow-[0_10px_25px_-8px_rgba(0,87,231,0.55)] hover:bg-[#003899]"
                 : "bg-[#0F172A] text-white hover:bg-[#1E293B]"
             }`}
           >
@@ -73,7 +73,7 @@ export function EliteProgramCard({ program }: { program: ProgramData }) {
           </Link>
           <Link
             href={`/book-demo?program=${program.slug}`}
-            className="inline-flex items-center justify-center rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] px-5 py-3 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] transition-colors"
+            className="inline-flex items-center justify-center rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] px-5 py-3 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] transition-colors"
           >
             Free Demo
           </Link>

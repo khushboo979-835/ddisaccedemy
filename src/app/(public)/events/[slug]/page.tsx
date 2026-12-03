@@ -40,7 +40,7 @@ export default async function EventDetailPage({
   if (!ev) notFound();
 
   return (
-    <div className="bg-[#FFFBF7] py-12">
+    <div className="bg-[#F8FAFF] py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -55,20 +55,20 @@ export default async function EventDetailPage({
               {ev.title}
             </h1>
             <p className="text-base text-[#475569]">{ev.description}</p>
-            <div className="rounded-3xl border border-[#F1E4D6] bg-white p-6 space-y-3 text-sm font-semibold text-[#0F172A]">
+            <div className="rounded-3xl border border-[#D9E5F7] bg-white p-6 space-y-3 text-sm font-semibold text-[#0F172A]">
               <p className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#F97316]" /> {ev.dateLabel}
+                <Calendar className="h-4 w-4 text-[#0057E7]" /> {ev.dateLabel}
               </p>
               <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#14B8A6]" /> {ev.mode}
+                <MapPin className="h-4 w-4 text-[#0284C7]" /> {ev.mode}
               </p>
               <p className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#7C3AED]" /> Speaker: {ev.speaker}
+                <User className="h-4 w-4 text-[#1D4ED8]" /> Speaker: {ev.speaker}
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-[32px] border border-[#F1E4D6] bg-white p-7 elevated-shadow">
+          <div className="lg:col-span-5 rounded-[32px] border border-[#D9E5F7] bg-white p-7 elevated-shadow">
             <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">
               Register Free Pass
             </h2>

@@ -86,7 +86,7 @@ export function getOrganizationJsonLd() {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo.png`,
+    logo: `${siteConfig.url}/images/ddis-logo.jpg`,
     email: siteConfig.email,
     telephone: siteConfig.phone,
     address: {
@@ -183,7 +183,7 @@ export function getCourseJsonLd(course: {
       duration: course.duration,
       location: {
         "@type": "Place",
-        name: `${siteConfig.name} Campus, Boring Road, Patna`,
+        name: `${siteConfig.name} Campus, Chitragupta Nagar, Patna`,
         address: siteConfig.address.full,
       },
     },
@@ -246,7 +246,7 @@ export function getArticleJsonLd(post: {
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/images/logo.png`,
+        url: `${siteConfig.url}/images/ddis-logo.jpg`,
       },
     },
     datePublished: post.publishedAt,

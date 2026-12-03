@@ -16,7 +16,7 @@ export default function InstructorGradingPage() {
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Grade Student Assignments</h2>
       <div className="space-y-4">
         {subs.map((s) => (
-          <div key={s.id} className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-3">
+          <div key={s.id} className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold text-[#0F172A]">{s.student}</p>

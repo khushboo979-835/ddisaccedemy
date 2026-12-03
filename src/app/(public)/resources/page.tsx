@@ -16,13 +16,13 @@ export default function ResourcesPage() {
   const resources = getResources();
 
   return (
-    <div className="bg-[#FFFBF7] py-12">
+    <div className="bg-[#F8FAFF] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Free Resources", href: "/resources" }]} />
 
         <div className="grid gap-10 lg:grid-cols-12 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
               Free Agency Toolkits
             </p>
             <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
@@ -33,14 +33,14 @@ export default function ResourcesPage() {
               {resources.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow"
+                  className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="violet">
                       <Sparkles className="h-3 w-3" /> {r.category}
                     </Badge>
                     <span className="font-stat text-xs font-bold text-[#64748B]">
-                      <Download className="inline h-3.5 w-3.5 mr-1 text-[#F97316]" />
+                      <Download className="inline h-3.5 w-3.5 mr-1 text-[#0057E7]" />
                       {r.downloads.toLocaleString("en-IN")} downloads
                     </span>
                   </div>
@@ -51,7 +51,7 @@ export default function ResourcesPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-[32px] border border-[#F1E4D6] bg-white p-8 elevated-shadow">
+          <div className="lg:col-span-5 rounded-[32px] border border-[#D9E5F7] bg-white p-8 elevated-shadow">
             <h2 className="text-xl font-extrabold text-[#0F172A] mb-2">
               Unlock All 3 Free Toolkits
             </h2>

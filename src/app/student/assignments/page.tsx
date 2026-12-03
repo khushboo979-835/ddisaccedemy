@@ -58,11 +58,11 @@ export default function StudentAssignmentsPage() {
         {items.map((a) => (
           <div
             key={a.id}
-            className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow"
+            className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <FileCheck2 className="h-5 w-5 text-[#F97316]" />
+                <FileCheck2 className="h-5 w-5 text-[#0057E7]" />
                 <h3 className="text-lg font-bold text-[#0F172A]">{a.title}</h3>
               </div>
               <Badge variant={a.status === "GRADED" ? "success" : a.status === "SUBMITTED" ? "teal" : "warning"}>
@@ -92,7 +92,7 @@ export default function StudentAssignmentsPage() {
             )}
 
             {a.status === "SUBMITTED" && (
-              <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#14B8A6]">
+              <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#0284C7]">
                 <CheckCircle2 className="h-4 w-4" /> Submitted: {a.submittedLink}
               </p>
             )}

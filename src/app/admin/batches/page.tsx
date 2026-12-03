@@ -12,12 +12,12 @@ export default function AdminBatchesPage() {
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Batches &amp; Schedules</h2>
       <div className="grid gap-5 md:grid-cols-3">
         {BATCHES.map((b) => (
-          <div key={b.code} className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+          <div key={b.code} className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
             <Badge variant="default">{b.code}</Badge>
             <h3 className="mt-3 font-bold text-[#0F172A]">{b.course}</h3>
             <p className="text-xs text-[#64748B] mt-1">Mentor: {b.mentor}</p>
             <p className="text-xs text-[#475569] mt-1">{b.schedule}</p>
-            <p className="font-stat mt-4 text-sm font-bold text-[#14B8A6]">Capacity: {b.fill}</p>
+            <p className="font-stat mt-4 text-sm font-bold text-[#0284C7]">Capacity: {b.fill}</p>
           </div>
         ))}
       </div>

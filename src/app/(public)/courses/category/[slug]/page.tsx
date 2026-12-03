@@ -32,7 +32,7 @@ export default async function CourseCategoryPage({
     slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -49,7 +49,7 @@ export default async function CourseCategoryPage({
           <p>
             Looking for specialized <strong>{categoryName}</strong> training in Patna?
             DDIS Academy combines agency-level frameworks, modern AI automation tools, and
-            live campaign labs at our Boring Road Crossing campus so students graduate with
+            live campaign labs at our Chitragupta Nagar campus so students graduate with
             verifiable project results rather than passive classroom notes.
           </p>
           <p>
@@ -67,7 +67,7 @@ export default async function CourseCategoryPage({
         </div>
 
         <div className="mt-8">
-          <Link href="/courses" className="text-sm font-bold text-[#F97316] hover:underline">
+          <Link href="/courses" className="text-sm font-bold text-[#0057E7] hover:underline">
             &larr; Browse All 12 Courses
           </Link>
         </div>

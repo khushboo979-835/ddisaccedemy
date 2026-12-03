@@ -28,10 +28,10 @@ export default function StudentCertificatesPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {CERTS.map((c) => (
-          <div key={c.id} className="rounded-[28px] border border-[#F97316]/30 bg-white p-7 soft-shadow">
+          <div key={c.id} className="rounded-[28px] border border-[#0057E7]/30 bg-white p-7 soft-shadow">
             <div className="flex items-center justify-between">
               <Badge variant="success">Verified • Grade {c.grade}</Badge>
-              <Award className="h-6 w-6 text-[#F97316]" />
+              <Award className="h-6 w-6 text-[#0057E7]" />
             </div>
             <h3 className="mt-4 text-lg font-extrabold text-[#0F172A]">{c.course}</h3>
             <p className="mt-1 font-stat text-xs text-[#64748B]">

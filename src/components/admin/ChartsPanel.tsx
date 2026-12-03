@@ -31,22 +31,22 @@ const FUNNEL_DATA = [
 export function ChartsPanel() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
         <h3 className="text-base font-extrabold text-[#0F172A] mb-4">
           Monthly Fee Revenue (INR)
         </h3>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={REVENUE_DATA}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F1E4D6" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D9E5F7" />
               <XAxis dataKey="month" fontSize={12} />
               <YAxis fontSize={12} />
               <Tooltip />
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#F97316"
-                fill="#FFF3E8"
+                stroke="#0057E7"
+                fill="#EAF2FF"
                 strokeWidth={2.5}
               />
             </AreaChart>
@@ -54,18 +54,18 @@ export function ChartsPanel() {
         </div>
       </div>
 
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
         <h3 className="text-base font-extrabold text-[#0F172A] mb-4">
           Patna Lead Conversion Funnel
         </h3>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={FUNNEL_DATA}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F1E4D6" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D9E5F7" />
               <XAxis dataKey="stage" fontSize={12} />
               <YAxis fontSize={12} />
               <Tooltip />
-              <Bar dataKey="count" fill="#14B8A6" radius={[10, 10, 0, 0]} />
+              <Bar dataKey="count" fill="#0284C7" radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

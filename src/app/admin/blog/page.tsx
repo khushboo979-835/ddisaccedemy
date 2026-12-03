@@ -24,7 +24,7 @@ export default function AdminBlogCmsPage() {
         <Badge variant="success">SEO Score: {seoScore}/100</Badge>
       </div>
 
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-4">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-4">
         <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Article Title" />
         <RichEditor content={content} onChange={setContent} />
         {published && (

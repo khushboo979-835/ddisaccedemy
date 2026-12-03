@@ -20,7 +20,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
     <motion.article
       whileHover={{ y: -8 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow hover:elevated-shadow transition-shadow duration-300"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow hover:elevated-shadow transition-shadow duration-300"
     >
       {/* Top-right folded corner */}
       <div className="absolute top-0 right-0 z-20">
@@ -28,7 +28,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
           {/* Unfolded reveal CTA on hover */}
           <Link
             href={`/enroll/${course.slug}`}
-            className="flex items-center gap-1 rounded-bl-2xl bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-md transition-all duration-300 group-hover:px-5 group-hover:bg-[#C2410C]"
+            className="flex items-center gap-1 rounded-bl-2xl bg-[#0057E7] px-4 py-2 text-xs font-bold text-white shadow-md transition-all duration-300 group-hover:px-5 group-hover:bg-[#003899]"
           >
             <span className="group-hover:hidden">{course.level}</span>
             <span className="hidden items-center gap-1 group-hover:inline-flex">
@@ -37,7 +37,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
           </Link>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 right-0 h-2 w-2 bg-[#9A3412] opacity-75 transition-transform duration-300 group-hover:scale-0"
+            className="pointer-events-none absolute -bottom-2 right-0 h-2 w-2 bg-[#002B75] opacity-75 transition-transform duration-300 group-hover:scale-0"
             style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
           />
         </div>
@@ -46,7 +46,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
       {/* Shine sweep */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FFF3E8]/50 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#EAF2FF]/50 to-transparent transition-transform duration-700 group-hover:translate-x-full"
       />
 
       <div>
@@ -62,7 +62,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
         </div>
 
         <Link href={`/courses/${course.slug}`} className="block">
-          <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#F97316] transition-colors line-clamp-2">
+          <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0057E7] transition-colors line-clamp-2">
             {course.title}
           </h3>
         </Link>
@@ -72,11 +72,11 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
 
         {/* Meta pills */}
         <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-medium text-[#475569]">
-          <span className="inline-flex items-center gap-1 rounded-xl bg-[#FFFBF7] px-2.5 py-1.5 border border-[#F1E4D6]">
-            <Clock className="h-3.5 w-3.5 text-[#F97316]" /> {course.duration}
+          <span className="inline-flex items-center gap-1 rounded-xl bg-[#F8FAFF] px-2.5 py-1.5 border border-[#D9E5F7]">
+            <Clock className="h-3.5 w-3.5 text-[#0057E7]" /> {course.duration}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-xl bg-[#FFFBF7] px-2.5 py-1.5 border border-[#F1E4D6]">
-            <MonitorPlay className="h-3.5 w-3.5 text-[#14B8A6]" /> {course.mode}
+          <span className="inline-flex items-center gap-1 rounded-xl bg-[#F8FAFF] px-2.5 py-1.5 border border-[#D9E5F7]">
+            <MonitorPlay className="h-3.5 w-3.5 text-[#0284C7]" /> {course.mode}
           </span>
           <span className="inline-flex items-center gap-1 text-[#0F172A] font-semibold">
             <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
@@ -89,7 +89,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
           {course.tools.slice(0, 4).map((tool) => (
             <span
               key={tool}
-              className="rounded-lg bg-[#FFF3E8]/80 px-2 py-0.5 text-[11px] font-medium text-[#C2410C]"
+              className="rounded-lg bg-[#EAF2FF]/80 px-2 py-0.5 text-[11px] font-medium text-[#003899]"
             >
               {tool}
             </span>
@@ -98,7 +98,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
       </div>
 
       {/* Bottom price + seats filled progress ring */}
-      <div className="mt-6 flex items-center justify-between border-t border-[#F1E4D6] pt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-[#D9E5F7] pt-4">
         <div>
           <div className="flex items-baseline gap-2">
             <span className="font-stat text-xl font-bold text-[#0F172A]">
@@ -111,7 +111,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
             )}
           </div>
           {course.emiInfo && (
-            <p className="text-[11px] font-medium text-[#14B8A6]">{course.emiInfo}</p>
+            <p className="text-[11px] font-medium text-[#0284C7]">{course.emiInfo}</p>
           )}
         </div>
 
@@ -123,7 +123,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
                 cy="20"
                 r={radius}
                 fill="none"
-                stroke="#FFF3E8"
+                stroke="#EAF2FF"
                 strokeWidth="4"
               />
               <motion.circle
@@ -131,7 +131,7 @@ export function FoldedCourseCard({ course }: { course: CourseCardData }) {
                 cy="20"
                 r={radius}
                 fill="none"
-                stroke="#F97316"
+                stroke="#0057E7"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray={circumference}

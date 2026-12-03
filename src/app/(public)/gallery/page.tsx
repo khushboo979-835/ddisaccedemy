@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 export const metadata = createMetadata({
   title: "Campus Gallery & Events | DDIS Academy Patna",
   description:
-    "Photos from DDIS Academy's Boring Road Patna classrooms, live ad workshops, hackathons, and student placement drives.",
+    "Photos from DDIS Academy's Chitragupta Nagar Patna classrooms, live ad workshops, hackathons, and student placement drives.",
   path: "/gallery",
 });
 
@@ -15,7 +15,7 @@ export default function GalleryPage() {
   const items = getGallery();
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Gallery", href: "/gallery" }]} />
         <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
@@ -29,7 +29,7 @@ export default function GalleryPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="group overflow-hidden rounded-[28px] border border-[#F1E4D6] bg-white soft-shadow"
+              className="group overflow-hidden rounded-[28px] border border-[#D9E5F7] bg-white soft-shadow"
             >
               <div className="overflow-hidden">
                 <Image

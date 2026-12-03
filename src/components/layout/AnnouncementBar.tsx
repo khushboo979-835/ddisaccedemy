@@ -12,11 +12,11 @@ export function AnnouncementBar() {
   return (
     <div className="relative z-50 bg-[#0F172A] px-4 py-2 text-center text-xs font-medium text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 pr-6">
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F97316]" />
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0057E7]" />
         <p className="truncate">{siteConfig.announcement}</p>
         <Link
           href="/book-demo"
-          className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[11px] font-bold text-white hover:bg-[#C2410C] transition-colors"
+          className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#0057E7] px-2.5 py-0.5 text-[11px] font-bold text-white hover:bg-[#003899] transition-colors"
         >
           Book Seat <ArrowRight className="h-3 w-3" />
         </Link>

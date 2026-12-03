@@ -17,11 +17,11 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FFFBF7",
+          backgroundColor: "#F8FAFF",
           padding: "60px",
           fontFamily: "sans-serif",
           backgroundImage:
-            "radial-gradient(circle at 85% 15%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 15% 85%, rgba(20,184,166,0.18), transparent 45%)",
+            "radial-gradient(circle at 85% 15%, rgba(0,87,231,0.22), transparent 45%), radial-gradient(circle at 15% 85%, rgba(2,132,199,0.18), transparent 45%)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
               width: "56px",
               height: "56px",
               borderRadius: "16px",
-              backgroundColor: "#F97316",
+              backgroundColor: "#0057E7",
               color: "#FFFFFF",
               display: "flex",
               alignItems: "center",
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
             <span style={{ fontSize: "24px", fontWeight: 800, color: "#0F172A" }}>
               DDIS ACADEMY
             </span>
-            <span style={{ fontSize: "14px", fontWeight: 700, color: "#F97316" }}>
+            <span style={{ fontSize: "14px", fontWeight: 700, color: "#0057E7" }}>
               AI &amp; DIGITAL MARKETING • PATNA, BIHAR
             </span>
           </div>
@@ -68,7 +68,7 @@ export async function GET(req: NextRequest) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2px solid #F1E4D6",
+            borderTop: "2px solid #D9E5F7",
             paddingTop: "24px",
             fontSize: "20px",
             color: "#475569",
@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <span>Live Projects • Internship • 100% Placement Support</span>
-          <span style={{ color: "#F97316", fontWeight: 800 }}>ddisacademy.com</span>
+          <span style={{ color: "#0057E7", fontWeight: 800 }}>ddisacademy.com</span>
         </div>
       </div>
     ),

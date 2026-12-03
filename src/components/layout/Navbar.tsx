@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Award,
   BookOpen,
@@ -133,15 +134,22 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F97316] to-[#C2410C] text-white font-extrabold text-lg shadow-md">
-            D
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#0057E7]/25 bg-white shadow-sm">
+            <Image
+              src={siteConfig.logo}
+              alt="DDIS Academy Logo"
+              width={44}
+              height={44}
+              className="h-full w-full object-cover"
+              priority
+            />
           </div>
           <div>
             <span className="block text-base font-extrabold leading-none text-[#0F172A]">
               {siteConfig.name}
             </span>
-            <span className="block text-[10px] font-semibold tracking-wider uppercase text-[#F97316]">
-              AI &amp; Digital • Patna
+            <span className="block text-[10px] font-semibold tracking-wider uppercase text-[#0057E7]">
+              Learn • Develop • Grow
             </span>
           </div>
         </Link>
@@ -157,14 +165,14 @@ export function Navbar() {
             >
               <button
                 type="button"
-                className="inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] hover:text-[#F97316] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] hover:text-[#0057E7] transition-colors cursor-pointer"
               >
                 {key} <ChevronDown className="h-3.5 w-3.5" />
               </button>
 
               {openMenu === key && (
                 <div className="absolute left-0 top-full pt-2 w-80">
-                  <div className="rounded-3xl border border-[#F1E4D6] bg-white p-3 elevated-shadow">
+                  <div className="rounded-3xl border border-[#D9E5F7] bg-white p-3 elevated-shadow">
                     {megaMenus[key].map((item) => {
                       const Icon = item.icon;
                       return (
@@ -172,9 +180,9 @@ export function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 rounded-2xl p-3 hover:bg-[#FFF3E8]/70 transition-colors"
+                          className="flex items-start gap-3 rounded-2xl p-3 hover:bg-[#EAF2FF]/70 transition-colors"
                         >
-                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF3E8] text-[#F97316]">
+                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#0057E7]">
                             <Icon className="h-4 w-4" />
                           </div>
                           <div>
@@ -192,19 +200,19 @@ export function Navbar() {
 
           <Link
             href="/faculty"
-            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] hover:text-[#F97316] transition-colors"
+            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] hover:text-[#0057E7] transition-colors"
           >
             Faculty
           </Link>
           <Link
             href="/about"
-            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] hover:text-[#F97316] transition-colors"
+            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] hover:text-[#0057E7] transition-colors"
           >
             About
           </Link>
           <Link
             href="/contact"
-            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] hover:text-[#F97316] transition-colors"
+            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] hover:text-[#0057E7] transition-colors"
           >
             Contact
           </Link>
@@ -214,7 +222,7 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-2.5">
           <Link
             href="/login"
-            className="rounded-2xl border border-[#F1E4D6] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8] transition-colors"
+            className="rounded-2xl border border-[#D9E5F7] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] transition-colors"
           >
             LMS Login
           </Link>
@@ -228,7 +236,7 @@ export function Navbar() {
           <a
             href={siteConfig.phoneHref}
             aria-label="Call DDIS Academy"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F1E4D6] bg-white text-[#F97316]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E5F7] bg-white text-[#0057E7]"
           >
             <Phone className="h-4 w-4" />
           </a>
@@ -236,7 +244,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F1E4D6] bg-white text-[#0F172A] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E5F7] bg-white text-[#0F172A] cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -245,11 +253,11 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#F1E4D6] bg-[#FFFBF7] px-4 py-5 max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#D9E5F7] bg-[#F8FAFF] px-4 py-5 max-h-[82vh] overflow-y-auto">
           <div className="space-y-4">
             {(Object.keys(megaMenus) as Array<keyof typeof megaMenus>).map((group) => (
-              <div key={group} className="rounded-2xl border border-[#F1E4D6] bg-white p-3.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+              <div key={group} className="rounded-2xl border border-[#D9E5F7] bg-white p-3.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                   {group}
                 </p>
                 <div className="mt-2 grid gap-1.5">
@@ -258,7 +266,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block rounded-xl px-2.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FFF3E8]"
+                      className="block rounded-xl px-2.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF]"
                     >
                       {item.title}
                     </Link>
@@ -270,14 +278,14 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center rounded-2xl border border-[#F1E4D6] bg-white py-3 text-sm font-bold text-[#0F172A]"
+                className="flex items-center justify-center rounded-2xl border border-[#D9E5F7] bg-white py-3 text-sm font-bold text-[#0F172A]"
               >
                 LMS Login
               </Link>
               <Link
                 href="/book-demo"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center rounded-2xl bg-[#F97316] py-3 text-sm font-bold text-white"
+                className="flex items-center justify-center rounded-2xl bg-[#0057E7] py-3 text-sm font-bold text-white"
               >
                 Book Free Demo
               </Link>

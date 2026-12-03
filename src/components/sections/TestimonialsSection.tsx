@@ -14,10 +14,10 @@ export function TestimonialsSection({
   const [activeVideo, setActiveVideo] = useState<TestimonialCardData | null>(null);
 
   return (
-    <section className="py-16 bg-white border-y border-[#F1E4D6]">
+    <section className="py-16 bg-white border-y border-[#D9E5F7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
             Student Voices
           </p>
           <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -56,17 +56,17 @@ export function TestimonialsSection({
               <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
-                className="rounded-xl p-2 hover:bg-[#FFF3E8] cursor-pointer"
+                className="rounded-xl p-2 hover:bg-[#EAF2FF] cursor-pointer"
                 aria-label="Close video modal"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-8 text-center">
+            <div className="rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-8 text-center">
               <p className="text-base font-medium text-[#0F172A]">
                 &ldquo;{activeVideo.quote}&rdquo;
               </p>
-              <p className="mt-3 text-xs text-[#F97316] font-semibold">
+              <p className="mt-3 text-xs text-[#0057E7] font-semibold">
                 Verified DDIS Academy Patna Video Story ({activeVideo.company})
               </p>
             </div>

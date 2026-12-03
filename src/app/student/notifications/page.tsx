@@ -12,8 +12,8 @@ export default function StudentNotificationsPage() {
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Notifications</h2>
       <div className="space-y-3">
         {NOTIFS.map((n, idx) => (
-          <div key={idx} className="flex items-start gap-3 rounded-2xl border border-[#F1E4D6] bg-white p-5 soft-shadow">
-            <Bell className="mt-0.5 h-5 w-5 text-[#F97316] shrink-0" />
+          <div key={idx} className="flex items-start gap-3 rounded-2xl border border-[#D9E5F7] bg-white p-5 soft-shadow">
+            <Bell className="mt-0.5 h-5 w-5 text-[#0057E7] shrink-0" />
             <div className="flex-1">
               <div className="flex items-center justify-between">
                 <p className="font-bold text-[#0F172A]">{n.title}</p>

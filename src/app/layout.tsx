@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en-IN"
       className={`${jakarta.variable} ${inter.variable} ${space.variable}`}
     >
-      <body className="min-h-screen bg-[#FFFBF7] text-[#0F172A] antialiased">
+      <body className="min-h-screen bg-[#F8FAFF] text-[#0F172A] antialiased">
         <JsonLd data={getOrganizationJsonLd()} />
 
         {gaId && (

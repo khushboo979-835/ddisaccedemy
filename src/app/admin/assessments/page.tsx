@@ -11,7 +11,7 @@ export default function AdminAssessmentsPage() {
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Assignments &amp; Quizzes Overview</h2>
       <div className="grid gap-5 md:grid-cols-2">
         {list.map((item) => (
-          <div key={item.title} className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+          <div key={item.title} className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
             <Badge variant="violet">{item.type}</Badge>
             <h3 className="mt-3 text-lg font-bold text-[#0F172A]">{item.title}</h3>
             <p className="mt-2 text-xs text-[#64748B]">

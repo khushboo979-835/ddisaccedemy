@@ -34,10 +34,10 @@ export default function StudentSupportPage() {
           setSubject("");
           setMsg("");
         }}
-        className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-3"
+        className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-3"
       >
         <p className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-          <LifeBuoy className="h-4 w-4 text-[#F97316]" /> Raise a New Ticket
+          <LifeBuoy className="h-4 w-4 text-[#0057E7]" /> Raise a New Ticket
         </p>
         <Input required placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
         <Textarea placeholder="Describe your doubt or LMS issue..." value={msg} onChange={(e) => setMsg(e.target.value)} />
@@ -48,7 +48,7 @@ export default function StudentSupportPage() {
 
       <div className="space-y-3">
         {tickets.map((t) => (
-          <div key={t.id} className="flex items-center justify-between rounded-2xl border border-[#F1E4D6] bg-white p-4">
+          <div key={t.id} className="flex items-center justify-between rounded-2xl border border-[#D9E5F7] bg-white p-4">
             <div>
               <p className="font-stat text-xs text-[#64748B]">{t.id}</p>
               <p className="font-bold text-[#0F172A]">{t.subject}</p>

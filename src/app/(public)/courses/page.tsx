@@ -24,7 +24,7 @@ export default async function CoursesPage() {
         <Breadcrumbs items={[{ name: "Courses", href: "/courses" }]} />
 
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
             DDIS Academy Patna Curriculum
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
@@ -40,7 +40,7 @@ export default async function CoursesPage() {
               <Link
                 key={slug}
                 href={`/courses/category/${slug}`}
-                className="rounded-full border border-[#F1E4D6] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A] hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+                className="rounded-full border border-[#D9E5F7] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A] hover:border-[#0057E7] hover:text-[#0057E7] transition-colors"
               >
                 {name}
               </Link>

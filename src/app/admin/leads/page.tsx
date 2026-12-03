@@ -33,14 +33,14 @@ export default function AdminLeadsPage() {
         {STAGES.map((stage) => {
           const stageLeads = leads.filter((l) => l.stage === stage);
           return (
-            <div key={stage} className="rounded-3xl border border-[#F1E4D6] bg-white p-4 soft-shadow">
+            <div key={stage} className="rounded-3xl border border-[#D9E5F7] bg-white p-4 soft-shadow">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-extrabold text-[#0F172A]">{stage.replace("_", " ")}</span>
                 <Badge variant="default">{stageLeads.length}</Badge>
               </div>
               <div className="space-y-3">
                 {stageLeads.map((lead) => (
-                  <div key={lead.id} className="rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] p-3 space-y-2">
+                  <div key={lead.id} className="rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] p-3 space-y-2">
                     <p className="text-sm font-bold text-[#0F172A]">{lead.name}</p>
                     <p className="text-[11px] text-[#64748B]">{lead.course}</p>
                     <p className="font-stat text-xs font-semibold text-[#0F172A]">{lead.phone}</p>

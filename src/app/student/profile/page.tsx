@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function StudentProfilePage() {
   const [bio, setBio] = useState(
-    "Performance marketer from Boring Road, Patna specializing in Google Ads & AI funnel automation."
+    "Performance marketer from Chitragupta Nagar, Patna specializing in Google Ads & AI funnel automation."
   );
   const [skills, setSkills] = useState("Google Ads, Meta Ads, ChatGPT, GA4, Technical SEO");
   const [isPublic, setIsPublic] = useState(true);
@@ -32,7 +32,7 @@ export default function StudentProfilePage() {
           });
           setSaved(true);
         }}
-        className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow space-y-4"
+        className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow space-y-4"
       >
         <div>
           <label className="mb-1 block text-xs font-bold text-[#0F172A]">Headline Bio</label>
@@ -47,7 +47,7 @@ export default function StudentProfilePage() {
             type="checkbox"
             checked={isPublic}
             onChange={(e) => setIsPublic(e.target.checked)}
-            className="h-4 w-4 accent-[#F97316]"
+            className="h-4 w-4 accent-[#0057E7]"
           />
           Show my ID Pass publicly on /students for recruiters
         </label>

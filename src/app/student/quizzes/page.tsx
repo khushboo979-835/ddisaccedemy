@@ -67,7 +67,7 @@ export default function StudentQuizzesPage() {
 
       <div className="space-y-4">
         {QUESTIONS.map((q, qIdx) => (
-          <div key={qIdx} className="rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+          <div key={qIdx} className="rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
             <p className="font-bold text-[#0F172A]">
               Q{qIdx + 1}. {q.prompt}
             </p>
@@ -85,8 +85,8 @@ export default function StudentQuizzesPage() {
                       isCorrect
                         ? "border-[#16A34A] bg-[#16A34A]/10 text-[#15803D]"
                         : picked
-                        ? "border-[#F97316] bg-[#FFF3E8] text-[#C2410C]"
-                        : "border-[#F1E4D6] bg-[#FFFBF7] text-[#0F172A]"
+                        ? "border-[#0057E7] bg-[#EAF2FF] text-[#003899]"
+                        : "border-[#D9E5F7] bg-[#F8FAFF] text-[#0F172A]"
                     }`}
                   >
                     <span>{opt}</span>

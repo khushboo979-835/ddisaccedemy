@@ -20,16 +20,16 @@ export function WhatsAppFloat() {
       </a>
 
       {/* Mobile Sticky Bottom CTA Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 flex lg:hidden border-t border-[#F1E4D6] bg-white/95 backdrop-blur-md p-2.5 gap-2 shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 z-40 flex lg:hidden border-t border-[#D9E5F7] bg-white/95 backdrop-blur-md p-2.5 gap-2 shadow-lg">
         <a
           href={siteConfig.phoneHref}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#F1E4D6] bg-[#FFFBF7] py-2.5 text-xs font-bold text-[#0F172A]"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#D9E5F7] bg-[#F8FAFF] py-2.5 text-xs font-bold text-[#0F172A]"
         >
-          <Phone className="h-3.5 w-3.5 text-[#F97316]" /> Call Now
+          <Phone className="h-3.5 w-3.5 text-[#0057E7]" /> Call Now
         </a>
         <Link
           href="/book-demo"
-          className="flex flex-[1.4] items-center justify-center rounded-xl bg-[#F97316] py-2.5 text-xs font-bold text-white shadow-sm"
+          className="flex flex-[1.4] items-center justify-center rounded-xl bg-[#0057E7] py-2.5 text-xs font-bold text-white shadow-sm"
         >
           Book Free Demo Class
         </Link>

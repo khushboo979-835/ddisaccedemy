@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ name: "Terms of Service", href: "/terms" }]} />
-      <article className="rounded-[32px] border border-[#F1E4D6] bg-white p-8 sm:p-10 soft-shadow space-y-5 text-sm leading-relaxed text-[#475569]">
+      <article className="rounded-[32px] border border-[#D9E5F7] bg-white p-8 sm:p-10 soft-shadow space-y-5 text-sm leading-relaxed text-[#475569]">
         <h1 className="text-3xl font-extrabold text-[#0F172A]">Terms of Service</h1>
         <p>
           Enrolling in any {siteConfig.name} classroom, hybrid, or online program grants

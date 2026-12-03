@@ -30,7 +30,7 @@ export function PlacementsGridClient({
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap gap-3 rounded-3xl border border-[#F1E4D6] bg-white p-4 soft-shadow">
+      <div className="mb-8 flex flex-wrap gap-3 rounded-3xl border border-[#D9E5F7] bg-white p-4 soft-shadow">
         <Select value={company} onChange={(e) => setCompany(e.target.value)} className="sm:w-56">
           <option value="ALL">All Hiring Companies</option>
           {companies.map((c) => (

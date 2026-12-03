@@ -10,7 +10,7 @@ import { CtaBandSection } from "@/components/sections/CtaBandSection";
 export const metadata = createMetadata({
   title: "About DDIS Academy | AI & Digital Marketing Institute Patna",
   description:
-    "Discover DDIS Academy's story, mission, Boring Road Patna campus, industry mentors, and 450+ placement outcomes.",
+    "Discover DDIS Academy's story, mission, Chitragupta Nagar Patna campus, industry mentors, and 450+ placement outcomes.",
   path: "/about",
 });
 
@@ -18,13 +18,13 @@ export default async function AboutPage() {
   const [faculty, gallery] = await Promise.all([getFaculty(), getGallery()]);
 
   return (
-    <div className="bg-[#FFFBF7]">
-      <section className="mesh-gradient border-b border-[#F1E4D6] py-12">
+    <div className="bg-[#F8FAFF]">
+      <section className="mesh-gradient border-b border-[#D9E5F7] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "About Us", href: "/about" }]} />
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
-              Our Story • Boring Road, Patna
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
+              Our Story • Chitragupta Nagar, Patna
             </p>
             <h1 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
               Building Bihar&apos;s Finest AI &amp; Digital Marketing Talent
@@ -61,9 +61,9 @@ export default async function AboutPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow"
+                className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF3E8] text-[#F97316]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF2FF] text-[#0057E7]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h2 className="mt-4 text-xl font-extrabold text-[#0F172A]">{item.title}</h2>
@@ -75,7 +75,7 @@ export default async function AboutPage() {
 
         {/* Founder Note */}
         <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[32px] border border-[#F1E4D6] bg-white p-8 sm:p-10 soft-shadow grid gap-8 lg:grid-cols-12 items-center">
+          <div className="rounded-[32px] border border-[#D9E5F7] bg-white p-8 sm:p-10 soft-shadow grid gap-8 lg:grid-cols-12 items-center">
             <div className="lg:col-span-4">
               <Image
                 src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=600&fit=crop"
@@ -86,7 +86,7 @@ export default async function AboutPage() {
               />
             </div>
             <div className="lg:col-span-8 space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E8] px-3 py-1 text-xs font-bold text-[#C2410C]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3 py-1 text-xs font-bold text-[#003899]">
                 <Users className="h-3.5 w-3.5" /> Founder&apos;s Note
               </span>
               <h2 className="text-2xl font-extrabold text-[#0F172A]">
@@ -102,7 +102,7 @@ export default async function AboutPage() {
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-[#16A34A]" /> Aarav Verma, Founder
                 </span>
-                <span className="text-[#F97316]">Ex-Schbang • 10+ Yrs Performance Media</span>
+                <span className="text-[#0057E7]">Ex-Schbang • 10+ Yrs Performance Media</span>
               </div>
             </div>
           </div>
@@ -112,9 +112,9 @@ export default async function AboutPage() {
         <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-extrabold text-[#0F172A]">
-              Boring Road Campus &amp; Live Labs
+              Chitragupta Nagar Campus &amp; Live Labs
             </h2>
-            <Link href="/gallery" className="text-sm font-bold text-[#F97316] hover:underline">
+            <Link href="/gallery" className="text-sm font-bold text-[#0057E7] hover:underline">
               Full Gallery &rarr;
             </Link>
           </div>
@@ -122,7 +122,7 @@ export default async function AboutPage() {
             {gallery.slice(0, 3).map((g) => (
               <div
                 key={g.id}
-                className="overflow-hidden rounded-[26px] border border-[#F1E4D6] bg-white soft-shadow"
+                className="overflow-hidden rounded-[26px] border border-[#D9E5F7] bg-white soft-shadow"
               >
                 <Image src={g.mediaUrl} alt={g.title} width={600} height={400} className="h-52 w-full object-cover" />
                 <p className="p-4 text-sm font-bold text-[#0F172A]">{g.title}</p>

@@ -49,7 +49,7 @@ export async function submitLeadAction(
     await sendTransactionalEmail({
       to: data.email,
       subject: "Your DDIS Academy Patna Counselling & Demo Request",
-      html: `<p>Hi ${data.name},</p><p>Thank you for connecting with DDIS Academy, Boring Road, Patna! Our career counsellor will call you on ${data.phone} shortly.</p>`,
+      html: `<p>Hi ${data.name},</p><p>Thank you for connecting with DDIS Academy, Chitragupta Nagar, Patna! Our career counsellor will call you on ${data.phone} shortly.</p>`,
     });
   }
 

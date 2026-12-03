@@ -12,13 +12,13 @@ export const metadata = createMetadata({
 
 export default function InternshipPage() {
   return (
-    <div className="bg-[#FFFBF7] py-12">
+    <div className="bg-[#F8FAFF] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Internship", href: "/internship" }]} />
 
         <div className="grid gap-10 lg:grid-cols-12 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E8] px-3.5 py-1 text-xs font-bold text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3.5 py-1 text-xs font-bold text-[#003899]">
               <Rocket className="h-3.5 w-3.5" /> Live Agency Experience
             </span>
             <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
@@ -43,7 +43,7 @@ export default function InternshipPage() {
             </ul>
           </div>
 
-          <div className="lg:col-span-6 rounded-[32px] border border-[#F1E4D6] bg-white p-8 elevated-shadow">
+          <div className="lg:col-span-6 rounded-[32px] border border-[#D9E5F7] bg-white p-8 elevated-shadow">
             <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">
               Apply for Live Internship Cohort
             </h2>

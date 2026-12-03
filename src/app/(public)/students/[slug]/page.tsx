@@ -51,7 +51,7 @@ export default async function StudentProfilePage({
   });
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <JsonLd
         data={getPersonJsonLd({
           name: student.name,
@@ -70,7 +70,7 @@ export default async function StudentProfilePage({
           ]}
         />
 
-        <div className="rounded-[32px] border border-[#F1E4D6] bg-white p-7 sm:p-10 elevated-shadow">
+        <div className="rounded-[32px] border border-[#D9E5F7] bg-white p-7 sm:p-10 elevated-shadow">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
               <Image
@@ -78,7 +78,7 @@ export default async function StudentProfilePage({
                 alt={student.name}
                 width={96}
                 height={96}
-                className="h-24 w-24 rounded-3xl object-cover border-4 border-[#FFF3E8]"
+                className="h-24 w-24 rounded-3xl object-cover border-4 border-[#EAF2FF]"
               />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -98,7 +98,7 @@ export default async function StudentProfilePage({
             </div>
 
             <div
-              className="rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] p-2.5 text-center"
+              className="rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] p-2.5 text-center"
               title="Scan to verify DDIS Student ID"
             >
               <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
@@ -109,14 +109,14 @@ export default async function StudentProfilePage({
           <p className="mt-6 text-base leading-relaxed text-[#475569]">{student.bio}</p>
 
           <div className="mt-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#F97316]">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#0057E7]">
               Verified Skills
             </h2>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {student.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-xl border border-[#F1E4D6] bg-[#FFFBF7] px-3.5 py-1.5 text-xs font-bold text-[#0F172A]"
+                  className="rounded-xl border border-[#D9E5F7] bg-[#F8FAFF] px-3.5 py-1.5 text-xs font-bold text-[#0F172A]"
                 >
                   {skill}
                 </span>
@@ -132,14 +132,14 @@ export default async function StudentProfilePage({
               {student.projects.map((p, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] p-5"
+                  className="rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] p-5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-bold text-[#0F172A] flex items-center gap-1.5">
-                      <Sparkles className="h-4 w-4 text-[#F97316]" /> {p.title}
+                      <Sparkles className="h-4 w-4 text-[#0057E7]" /> {p.title}
                     </h3>
                     {p.metric && (
-                      <span className="font-stat rounded-full bg-[#14B8A6]/15 px-2.5 py-0.5 text-xs font-bold text-[#0F766E]">
+                      <span className="font-stat rounded-full bg-[#0284C7]/15 px-2.5 py-0.5 text-xs font-bold text-[#0369A1]">
                         {p.metric}
                       </span>
                     )}
@@ -150,9 +150,9 @@ export default async function StudentProfilePage({
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F1E4D6] pt-6">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9E5F7] pt-6">
             <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-              <Award className="h-5 w-5 text-[#F97316]" />
+              <Award className="h-5 w-5 text-[#0057E7]" />
               {student.certificatesCount} Verified Certificates Earned
             </div>
             {student.socials?.linkedin && (
@@ -160,7 +160,7 @@ export default async function StudentProfilePage({
                 href={student.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#F97316] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0057E7] hover:underline"
               >
                 LinkedIn Profile <ExternalLink className="h-4 w-4" />
               </a>

@@ -12,7 +12,7 @@ export default function ResetPasswordPage() {
   const [done, setDone] = useState(false);
 
   return (
-    <div className="w-full max-w-md rounded-[32px] border border-[#F1E4D6] bg-white p-8 soft-shadow">
+    <div className="w-full max-w-md rounded-[32px] border border-[#D9E5F7] bg-white p-8 soft-shadow">
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Set New Password</h2>
       <p className="mt-1 text-sm text-[#475569]">Choose a strong password for your DDIS LMS account.</p>
 

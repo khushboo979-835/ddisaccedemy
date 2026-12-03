@@ -15,10 +15,10 @@ export default function StudentPaymentsPage() {
         <p className="text-sm text-[#475569]">Course: AI-Powered Digital Marketing Master (₹32,500)</p>
       </div>
 
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow overflow-x-auto">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#F1E4D6] text-xs uppercase text-[#64748B]">
+            <tr className="border-b border-[#D9E5F7] text-xs uppercase text-[#64748B]">
               <th className="py-3">Plan</th>
               <th className="py-3">Amount</th>
               <th className="py-3">Date</th>
@@ -26,7 +26,7 @@ export default function StudentPaymentsPage() {
               <th className="py-3">Invoice</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F1E4D6]">
+          <tbody className="divide-y divide-[#D9E5F7]">
             {installments.map((row) => (
               <tr key={row.no}>
                 <td className="py-3.5 font-bold text-[#0F172A]">{row.no}</td>
@@ -35,7 +35,7 @@ export default function StudentPaymentsPage() {
                 <td className="py-3.5">
                   <Badge variant={row.status === "PAID" ? "success" : "warning"}>{row.status}</Badge>
                 </td>
-                <td className="py-3.5 text-xs font-semibold text-[#F97316]">
+                <td className="py-3.5 text-xs font-semibold text-[#0057E7]">
                   <Receipt className="inline h-3.5 w-3.5 mr-1" /> {row.inv}
                 </td>
               </tr>

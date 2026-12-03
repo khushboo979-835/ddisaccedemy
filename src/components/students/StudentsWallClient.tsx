@@ -30,7 +30,7 @@ export function StudentsWallClient({ students }: { students: StudentCardData[] }
 
   return (
     <div>
-      <div className="mb-8 flex flex-col sm:flex-row gap-3 rounded-3xl border border-[#F1E4D6] bg-white p-4 soft-shadow">
+      <div className="mb-8 flex flex-col sm:flex-row gap-3 rounded-3xl border border-[#D9E5F7] bg-white p-4 soft-shadow">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
           <Input

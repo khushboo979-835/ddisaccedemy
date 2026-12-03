@@ -33,8 +33,8 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Main Video & Tabs */}
       <div className="lg:col-span-8 space-y-5">
-        <div className="overflow-hidden rounded-[28px] border border-[#F1E4D6] bg-[#0F172A] aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
-          <PlayCircle className="h-16 w-16 text-[#F97316]" />
+        <div className="overflow-hidden rounded-[28px] border border-[#D9E5F7] bg-[#0F172A] aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
+          <PlayCircle className="h-16 w-16 text-[#0057E7]" />
           <p className="mt-3 text-lg font-bold">{activeLesson?.title}</p>
           <p className="text-xs text-slate-400">
             {activeLesson?.moduleTitle} • {activeLesson?.duration}
@@ -44,7 +44,7 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#F1E4D6] bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#D9E5F7] bg-white p-5">
           <div>
             <h2 className="text-lg font-extrabold text-[#0F172A]">{activeLesson?.title}</h2>
             <p className="text-xs text-[#64748B]">
@@ -61,15 +61,15 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
         </div>
 
         {/* Lesson Tabs */}
-        <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6">
-          <div className="flex gap-2 border-b border-[#F1E4D6] pb-3">
+        <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6">
+          <div className="flex gap-2 border-b border-[#D9E5F7] pb-3">
             {(["notes", "resources", "qa"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
                 className={`rounded-xl px-4 py-2 text-xs font-bold uppercase cursor-pointer ${
-                  tab === t ? "bg-[#F97316] text-white" : "bg-[#FFFBF7] text-[#475569]"
+                  tab === t ? "bg-[#0057E7] text-white" : "bg-[#F8FAFF] text-[#475569]"
                 }`}
               >
                 {t === "qa" ? "Q&A Discussion" : t}
@@ -89,9 +89,9 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
 
           {tab === "resources" && (
             <div className="mt-4 space-y-2">
-              <div className="flex items-center justify-between rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] p-3.5 text-sm">
+              <div className="flex items-center justify-between rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] p-3.5 text-sm">
                 <span className="flex items-center gap-2 font-semibold text-[#0F172A]">
-                  <FileText className="h-4 w-4 text-[#F97316]" /> Campaign Launch Checklist.pdf
+                  <FileText className="h-4 w-4 text-[#0057E7]" /> Campaign Launch Checklist.pdf
                 </span>
                 <Badge variant="default">Download</Badge>
               </div>
@@ -102,8 +102,8 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
             <div className="mt-4 space-y-4">
               <div className="space-y-2">
                 {questions.map((q, idx) => (
-                  <div key={idx} className="rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-3 text-sm">
-                    <MessageSquare className="inline h-3.5 w-3.5 mr-1.5 text-[#F97316]" />
+                  <div key={idx} className="rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-3 text-sm">
+                    <MessageSquare className="inline h-3.5 w-3.5 mr-1.5 text-[#0057E7]" />
                     {q}
                   </div>
                 ))}
@@ -130,12 +130,12 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
       </div>
 
       {/* Right Lesson Sidebar */}
-      <aside className="lg:col-span-4 rounded-[28px] border border-[#F1E4D6] bg-white p-5 h-fit">
+      <aside className="lg:col-span-4 rounded-[28px] border border-[#D9E5F7] bg-white p-5 h-fit">
         <h3 className="text-base font-extrabold text-[#0F172A] mb-4">Course Curriculum</h3>
         <div className="space-y-4">
           {course.modules.map((mod, mIdx) => (
             <div key={mIdx}>
-              <p className="text-xs font-bold uppercase text-[#F97316] mb-2">{mod.title}</p>
+              <p className="text-xs font-bold uppercase text-[#0057E7] mb-2">{mod.title}</p>
               <div className="space-y-1.5">
                 {mod.lessons.map((l, lIdx) => {
                   const key = `${mIdx}-${lIdx}`;
@@ -148,8 +148,8 @@ export function CoursePlayerClient({ course }: { course: CourseCardData }) {
                       onClick={() => setActiveKey(key)}
                       className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#FFF3E8] text-[#C2410C] border border-[#F97316]/30"
-                          : "hover:bg-[#FFFBF7] text-[#0F172A]"
+                          ? "bg-[#EAF2FF] text-[#003899] border border-[#0057E7]/30"
+                          : "hover:bg-[#F8FAFF] text-[#0F172A]"
                       }`}
                     >
                       <span className="flex items-center gap-2 truncate pr-2">

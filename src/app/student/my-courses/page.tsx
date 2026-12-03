@@ -20,7 +20,7 @@ export default async function StudentMyCoursesPage() {
         {courses.map((course, idx) => (
           <div
             key={course.id}
-            className="flex flex-col justify-between rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow"
+            className="flex flex-col justify-between rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow"
           >
             <div>
               <div className="flex items-center justify-between">

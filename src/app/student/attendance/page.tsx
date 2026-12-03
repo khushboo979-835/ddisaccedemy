@@ -16,7 +16,7 @@ export default function StudentAttendancePage() {
         </div>
       </div>
 
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
         <h3 className="text-sm font-bold text-[#0F172A] mb-4">Current Month Calendar</h3>
         <div className="grid grid-cols-7 gap-2.5">
           {days.map((d) => (

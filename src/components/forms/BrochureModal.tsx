@@ -19,7 +19,7 @@ export function BrochureButton({
   return (
     <>
       <Button variant={variant} size={size} onClick={() => setOpen(true)}>
-        <Download className="h-4 w-4 text-[#F97316]" /> Download Brochure
+        <Download className="h-4 w-4 text-[#0057E7]" /> Download Brochure
       </Button>
 
       {open && (
@@ -28,12 +28,12 @@ export function BrochureButton({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-[32px] border border-[#F1E4D6] bg-white p-7 elevated-shadow"
+            className="w-full max-w-md rounded-[32px] border border-[#D9E5F7] bg-white p-7 elevated-shadow"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                   2026 Syllabus &amp; Fee Brochure
                 </p>
                 <h3 className="mt-1 text-xl font-extrabold text-[#0F172A]">
@@ -43,7 +43,7 @@ export function BrochureButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-xl p-2 hover:bg-[#FFF3E8] cursor-pointer"
+                className="rounded-xl p-2 hover:bg-[#EAF2FF] cursor-pointer"
                 aria-label="Close brochure modal"
               >
                 <X className="h-5 w-5" />

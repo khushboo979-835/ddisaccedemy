@@ -38,7 +38,7 @@ export default function StudentLiveClassesPage() {
         {SESSIONS.map((s) => (
           <div
             key={s.id}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[26px] border border-[#F1E4D6] bg-white p-6 soft-shadow"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[26px] border border-[#D9E5F7] bg-white p-6 soft-shadow"
           >
             <div>
               <Badge variant={s.status === "LIVE_TODAY" ? "primary" : s.status === "UPCOMING" ? "teal" : "outline"}>
@@ -46,7 +46,7 @@ export default function StudentLiveClassesPage() {
               </Badge>
               <h3 className="mt-2 text-lg font-bold text-[#0F172A]">{s.title}</h3>
               <p className="mt-1 flex items-center gap-2 text-xs text-[#475569]">
-                <Calendar className="h-3.5 w-3.5 text-[#F97316]" /> {s.when} • Mentor: {s.mentor}
+                <Calendar className="h-3.5 w-3.5 text-[#0057E7]" /> {s.when} • Mentor: {s.mentor}
               </p>
             </div>
             <Button variant={s.status === "RECORDED" ? "outline" : "default"}>

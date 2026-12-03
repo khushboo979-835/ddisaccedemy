@@ -45,7 +45,7 @@ export default function AdminPlacementsPage() {
 
       <form
         onSubmit={addPlacement}
-        className="grid gap-3 md:grid-cols-5 rounded-[28px] border border-[#F1E4D6] bg-white p-5 soft-shadow"
+        className="grid gap-3 md:grid-cols-5 rounded-[28px] border border-[#D9E5F7] bg-white p-5 soft-shadow"
       >
         <Input required placeholder="Student Name" value={studentName} onChange={(e) => setStudentName(e.target.value)} />
         <Input required placeholder="Company (e.g. Nykaa)" value={company} onChange={(e) => setCompany(e.target.value)} />
@@ -58,13 +58,13 @@ export default function AdminPlacementsPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((pl) => (
-          <div key={pl.id} className="flex items-center justify-between rounded-2xl border border-[#F1E4D6] bg-white p-4 soft-shadow">
+          <div key={pl.id} className="flex items-center justify-between rounded-2xl border border-[#D9E5F7] bg-white p-4 soft-shadow">
             <div>
               <p className="font-bold text-[#0F172A]">{pl.studentName}</p>
               <p className="text-xs text-[#475569]">{pl.role} @ {pl.company}</p>
             </div>
             <div className="text-right">
-              <p className="font-stat font-bold text-[#F97316]">{pl.packageLpa}</p>
+              <p className="font-stat font-bold text-[#0057E7]">{pl.packageLpa}</p>
               <p className="inline-flex items-center gap-1 text-[11px] text-[#16A34A]">
                 <CheckCircle2 className="h-3 w-3" /> {pl.placedDate}
               </p>

@@ -15,11 +15,11 @@ export default async function StudentsPage() {
   const students = await getStudents();
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Student Success", href: "/students" }]} />
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#14B8A6]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
             Public ID Pass Directory
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-5xl">

@@ -11,9 +11,9 @@ export default function AdminUsersRbacPage() {
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Users, RBAC Matrix &amp; Audit Logs</h2>
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-3">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-3">
         {users.map((u) => (
-          <div key={u.email} className="flex items-center justify-between rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] px-4 py-3">
+          <div key={u.email} className="flex items-center justify-between rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] px-4 py-3">
             <div>
               <p className="font-bold text-[#0F172A]">{u.name}</p>
               <p className="text-xs text-[#64748B]">{u.email}</p>

@@ -18,12 +18,12 @@ export default async function FeesPage() {
   const [courses, programs] = await Promise.all([getCourses(), getPrograms()]);
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Fees & EMI", href: "/fees" }]} />
 
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
             100% Transparent Pricing
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
@@ -41,16 +41,16 @@ export default async function FeesPage() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-[32px] border border-[#F1E4D6] bg-white p-6 sm:p-8 soft-shadow overflow-x-auto">
+        <div className="mt-12 rounded-[32px] border border-[#D9E5F7] bg-white p-6 sm:p-8 soft-shadow overflow-x-auto">
           <div className="flex items-center gap-2 mb-5">
-            <CreditCard className="h-5 w-5 text-[#F97316]" />
+            <CreditCard className="h-5 w-5 text-[#0057E7]" />
             <h2 className="text-xl font-extrabold text-[#0F172A]">
               All Individual Module Fees
             </h2>
           </div>
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#F1E4D6] text-xs uppercase text-[#64748B]">
+              <tr className="border-b border-[#D9E5F7] text-xs uppercase text-[#64748B]">
                 <th className="py-3 pr-4">Course</th>
                 <th className="py-3 px-4">Duration</th>
                 <th className="py-3 px-4">Mode</th>
@@ -58,13 +58,13 @@ export default async function FeesPage() {
                 <th className="py-3 pl-4">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1E4D6]">
+            <tbody className="divide-y divide-[#D9E5F7]">
               {courses.map((c) => (
                 <tr key={c.id}>
                   <td className="py-3.5 pr-4 font-bold text-[#0F172A]">{c.title}</td>
                   <td className="py-3.5 px-4 text-[#475569]">{c.duration}</td>
                   <td className="py-3.5 px-4 text-[#475569]">{c.mode}</td>
-                  <td className="py-3.5 px-4 font-stat font-extrabold text-[#F97316]">
+                  <td className="py-3.5 px-4 font-stat font-extrabold text-[#0057E7]">
                     {formatCurrency(c.discountPrice ?? c.price)}
                   </td>
                   <td className="py-3.5 pl-4">

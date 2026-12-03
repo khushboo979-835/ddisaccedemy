@@ -18,19 +18,19 @@ export default function BookDemoPage() {
 
         <div className="grid gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#F97316] border border-[#F1E4D6]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#0057E7] border border-[#D9E5F7]">
               <Sparkles className="h-3.5 w-3.5" /> Free 60-Minute Live Session
             </span>
             <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
               Book Your Free Demo Class in Patna
             </h1>
             <p className="text-base text-[#475569]">
-              Pick your preferred weekday or weekend slot at our Boring Road Crossing
+              Pick your preferred weekday or weekend slot at our Chitragupta Nagar
               campus or join live via Zoom.
             </p>
-            <div className="rounded-3xl border border-[#F1E4D6] bg-white p-6 space-y-3 soft-shadow">
+            <div className="rounded-3xl border border-[#D9E5F7] bg-white p-6 space-y-3 soft-shadow">
               <p className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                <Calendar className="h-4 w-4 text-[#F97316]" /> What Happens in the Demo?
+                <Calendar className="h-4 w-4 text-[#0057E7]" /> What Happens in the Demo?
               </p>
               {[
                 "Live walkthrough of Google Ads, Meta Ads & AI automation tools",
@@ -44,7 +44,7 @@ export default function BookDemoPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-[32px] border border-[#F1E4D6] bg-white p-8 elevated-shadow">
+          <div className="lg:col-span-6 rounded-[32px] border border-[#D9E5F7] bg-white p-8 elevated-shadow">
             <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">
               Choose Your Demo Slot
             </h2>

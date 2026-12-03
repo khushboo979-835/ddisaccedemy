@@ -62,8 +62,8 @@ export default async function VerifyCertificatePage({
   });
 
   return (
-    <div className="min-h-screen bg-[#FFFBF7] flex items-center justify-center p-4 mesh-gradient">
-      <div className="w-full max-w-2xl rounded-[32px] border-2 border-[#F97316]/30 bg-white p-8 sm:p-10 elevated-shadow">
+    <div className="min-h-screen bg-[#F8FAFF] flex items-center justify-center p-4 mesh-gradient">
+      <div className="w-full max-w-2xl rounded-[32px] border-2 border-[#0057E7]/30 bg-white p-8 sm:p-10 elevated-shadow">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#16A34A]/15 text-[#16A34A]">
@@ -79,8 +79,8 @@ export default async function VerifyCertificatePage({
           <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
         </div>
 
-        <div className="mt-8 rounded-3xl border border-[#F1E4D6] bg-[#FFFBF7] p-6 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+        <div className="mt-8 rounded-3xl border border-[#D9E5F7] bg-[#F8FAFF] p-6 space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
             {siteConfig.legalName}
           </p>
           <p className="text-sm text-[#475569]">This certifies that</p>
@@ -89,10 +89,10 @@ export default async function VerifyCertificatePage({
             has successfully completed all live campaign projects &amp; assessments for
           </p>
           <p className="text-lg font-bold text-[#0F172A] flex items-center gap-2">
-            <Award className="h-5 w-5 text-[#F97316]" /> {cert.courseTitle}
+            <Award className="h-5 w-5 text-[#0057E7]" /> {cert.courseTitle}
           </p>
 
-          <div className="grid grid-cols-3 gap-4 border-t border-[#F1E4D6] pt-4 text-xs">
+          <div className="grid grid-cols-3 gap-4 border-t border-[#D9E5F7] pt-4 text-xs">
             <div>
               <p className="text-[#64748B]">Certificate ID</p>
               <p className="font-stat font-bold text-[#0F172A]">{cert.certificateId}</p>

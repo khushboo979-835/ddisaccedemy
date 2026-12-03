@@ -18,12 +18,12 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
     <div className="group perspective-1000 h-[420px] w-full">
       <div className="relative h-full w-full preserve-3d transition-transform duration-700 group-hover:rotate-y-180">
         {/* Front Side: Lanyard ID Pass */}
-        <div className="absolute inset-0 backface-hidden flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#F1E4D6] bg-white p-5 soft-shadow">
+        <div className="absolute inset-0 backface-hidden flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#D9E5F7] bg-white p-5 soft-shadow">
           {/* Lanyard hole-punch notch */}
           <div className="flex flex-col items-center">
-            <div className="mb-3 h-3 w-14 rounded-full bg-[#FFF3E8] border border-[#F1E4D6] shadow-inner" />
+            <div className="mb-3 h-3 w-14 rounded-full bg-[#EAF2FF] border border-[#D9E5F7] shadow-inner" />
             <div className="flex w-full items-center justify-between">
-              <span className="font-stat text-[11px] font-bold tracking-wider text-[#F97316]">
+              <span className="font-stat text-[11px] font-bold tracking-wider text-[#0057E7]">
                 DDIS PASS
               </span>
               <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
@@ -32,7 +32,7 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
 
           {/* Circular Cut-out Photo */}
           <div className="my-2 flex flex-col items-center text-center">
-            <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-[#FFF3E8] shadow-md ring-2 ring-[#F97316]/30">
+            <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-[#EAF2FF] shadow-md ring-2 ring-[#0057E7]/30">
               <Image
                 src={student.photo}
                 alt={`${student.name} - DDIS Academy student`}
@@ -55,7 +55,7 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
             {student.skills.slice(0, 4).map((skill) => (
               <span
                 key={skill}
-                className="rounded-lg bg-[#FFFBF7] border border-[#F1E4D6] px-2 py-0.5 text-[11px] font-medium text-[#0F172A]"
+                className="rounded-lg bg-[#F8FAFF] border border-[#D9E5F7] px-2 py-0.5 text-[11px] font-medium text-[#0F172A]"
               >
                 {skill}
               </span>
@@ -79,7 +79,7 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
               </div>
             </div>
             <div className="flex items-center gap-1.5 rounded-xl bg-white/10 p-1.5">
-              <QrCode className="h-6 w-6 text-[#F97316]" />
+              <QrCode className="h-6 w-6 text-[#0057E7]" />
             </div>
           </div>
 
@@ -89,14 +89,14 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
         </div>
 
         {/* Back Side: Projects & Certificates */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#F97316]/30 bg-gradient-to-br from-[#FFFBF7] to-[#FFF3E8] p-6 soft-shadow">
+        <div className="absolute inset-0 backface-hidden rotate-y-180 flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#0057E7]/30 bg-gradient-to-br from-[#F8FAFF] to-[#EAF2FF] p-6 soft-shadow">
           <div>
             <div className="flex items-center justify-between">
-              <span className="font-stat text-xs font-bold uppercase tracking-wider text-[#C2410C]">
+              <span className="font-stat text-xs font-bold uppercase tracking-wider text-[#003899]">
                 Verified Portfolio
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#0F172A] border border-[#F1E4D6]">
-                <Award className="h-3.5 w-3.5 text-[#F97316]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#0F172A] border border-[#D9E5F7]">
+                <Award className="h-3.5 w-3.5 text-[#0057E7]" />
                 {student.certificatesCount} Certs
               </span>
             </div>
@@ -110,12 +110,12 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
               {student.projects.slice(0, 3).map((proj, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#F1E4D6] bg-white p-3"
+                  className="rounded-2xl border border-[#D9E5F7] bg-white p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-bold text-[#0F172A]">{proj.title}</p>
                     {proj.metric && (
-                      <span className="font-stat text-[11px] font-bold text-[#14B8A6]">
+                      <span className="font-stat text-[11px] font-bold text-[#0284C7]">
                         {proj.metric}
                       </span>
                     )}
@@ -130,7 +130,7 @@ export function IdPassCard({ student }: { student: StudentCardData }) {
 
           <Link
             href={`/students/${student.slug}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#F97316] transition-colors"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0057E7] transition-colors"
           >
             View Public ID Profile <ExternalLink className="h-3.5 w-3.5" />
           </Link>

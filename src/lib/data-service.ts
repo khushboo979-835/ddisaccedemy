@@ -59,7 +59,7 @@ export async function getCourses(): Promise<CourseCardData[]> {
           featured: c.featured,
           rating: c.rating,
           studentsCount: 400 + c._count.enrollments,
-          nextBatchDate: "Monday, 10:00 AM (Boring Road)",
+          nextBatchDate: "Monday, 10:00 AM (Chitragupta Nagar)",
           instructorName: c.instructor?.user.name || "Aarav Verma",
           instructorSlug: c.instructor?.slug || "aarav-verma",
           modules: c.modules.map((m) => ({

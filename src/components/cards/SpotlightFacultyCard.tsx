@@ -23,7 +23,7 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
     <article
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="group relative overflow-hidden rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow transition-all duration-300 hover:-translate-y-1.5"
+      className="group relative overflow-hidden rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow transition-all duration-300 hover:-translate-y-1.5"
     >
       {/* Cursor-following radial spotlight */}
       <div
@@ -31,7 +31,7 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, rgba(249, 115, 22, 0.14), transparent 70%)`,
+          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, rgba(0, 87, 231, 0.14), transparent 70%)`,
         }}
       />
 
@@ -42,12 +42,12 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
             alt={`${faculty.name} - ${faculty.title} at DDIS Academy`}
             width={80}
             height={80}
-            className="h-20 w-20 rounded-2xl object-cover border-2 border-[#FFF3E8] shadow-sm"
+            className="h-20 w-20 rounded-2xl object-cover border-2 border-[#EAF2FF] shadow-sm"
           />
           <div className="min-w-0 flex-1">
             <Badge variant="default">{faculty.experienceYears}+ Yrs Exp</Badge>
             <Link href={`/faculty/${faculty.slug}`}>
-              <h3 className="mt-2 text-lg font-bold text-[#0F172A] group-hover:text-[#F97316] transition-colors">
+              <h3 className="mt-2 text-lg font-bold text-[#0F172A] group-hover:text-[#0057E7] transition-colors">
                 {faculty.name}
               </h3>
             </Link>
@@ -62,7 +62,7 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
           {faculty.specialties.slice(0, 3).map((item) => (
             <span
               key={item}
-              className="rounded-lg bg-[#FFFBF7] border border-[#F1E4D6] px-2.5 py-1 text-[11px] font-medium text-[#0F172A]"
+              className="rounded-lg bg-[#F8FAFF] border border-[#D9E5F7] px-2.5 py-1 text-[11px] font-medium text-[#0F172A]"
             >
               {item}
             </span>
@@ -70,8 +70,8 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
         </div>
 
         {/* Experience Timeline revealed smoothly on hover */}
-        <div className="mt-4 rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-3.5 transition-all duration-300 group-hover:bg-[#FFF3E8]/60">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
+        <div className="mt-4 rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-3.5 transition-all duration-300 group-hover:bg-[#EAF2FF]/60">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-[#003899]">
             Career Timeline
           </p>
           <ul className="mt-2 space-y-1.5">
@@ -88,12 +88,12 @@ export function SpotlightFacultyCard({ faculty }: { faculty: FacultyCardData }) 
 
         <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[#475569]">
           <span className="inline-flex items-center gap-1.5">
-            <Users className="h-3.5 w-3.5 text-[#14B8A6]" />
+            <Users className="h-3.5 w-3.5 text-[#0284C7]" />
             {faculty.studentsMentored.toLocaleString("en-IN")}+ Mentored
           </span>
           <Link
             href={`/faculty/${faculty.slug}`}
-            className="inline-flex items-center gap-1 text-[#F97316] hover:underline"
+            className="inline-flex items-center gap-1 text-[#0057E7] hover:underline"
           >
             <Briefcase className="h-3.5 w-3.5" /> Full Profile
           </Link>

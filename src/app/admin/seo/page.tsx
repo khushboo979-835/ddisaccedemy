@@ -21,8 +21,8 @@ export default function AdminSeoManagerPage() {
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Pages &amp; Local SEO Manager</h2>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-5 rounded-[28px] border border-[#F1E4D6] bg-white p-5 soft-shadow space-y-2">
-          <p className="text-xs font-bold uppercase text-[#F97316]">Tracked Patna Keyword Pages</p>
+        <div className="lg:col-span-5 rounded-[28px] border border-[#D9E5F7] bg-white p-5 soft-shadow space-y-2">
+          <p className="text-xs font-bold uppercase text-[#0057E7]">Tracked Patna Keyword Pages</p>
           {pages.map((p) => (
             <button
               key={p.slug}
@@ -34,7 +34,7 @@ export default function AdminSeoManagerPage() {
                 setSaved(false);
               }}
               className={`w-full flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left text-xs font-bold cursor-pointer ${
-                p.slug === selectedSlug ? "bg-[#FFF3E8] text-[#C2410C]" : "hover:bg-[#FFFBF7]"
+                p.slug === selectedSlug ? "bg-[#EAF2FF] text-[#003899]" : "hover:bg-[#F8FAFF]"
               }`}
             >
               <span>/{p.slug}</span>
@@ -43,9 +43,9 @@ export default function AdminSeoManagerPage() {
           ))}
         </div>
 
-        <div className="lg:col-span-7 rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-4">
+        <div className="lg:col-span-7 rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-4">
           <p className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-            <Globe className="h-4 w-4 text-[#F97316]" /> Edit Meta Tags for /{selectedSlug}
+            <Globe className="h-4 w-4 text-[#0057E7]" /> Edit Meta Tags for /{selectedSlug}
           </p>
           <div>
             <label className="text-xs font-bold text-[#475569]">

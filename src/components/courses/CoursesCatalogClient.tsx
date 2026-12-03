@@ -67,7 +67,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
   return (
     <div>
       {/* Filter Controls */}
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-5 soft-shadow">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-5 soft-shadow">
         <div className="grid gap-3 md:grid-cols-5">
           <div className="md:col-span-2 relative">
             <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
@@ -106,9 +106,9 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#F1E4D6] pt-3 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#D9E5F7] pt-3 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#475569]">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#F97316]" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#0057E7]" />
             Showing {filtered.length} of {courses.length} programs
           </span>
           <div className="flex items-center gap-3">
@@ -133,7 +133,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
 
       {/* Course Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-[28px] border border-[#F1E4D6] bg-white p-12 text-center">
+        <div className="mt-10 rounded-[28px] border border-[#D9E5F7] bg-white p-12 text-center">
           <h3 className="text-lg font-bold text-[#0F172A]">No matching courses found</h3>
           <p className="mt-1 text-sm text-[#475569]">
             Reset filters or search for SEO, Meta Ads, or AI Marketing.
@@ -163,8 +163,8 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
                   onClick={() => toggleCompare(course.id)}
                   className={`self-end rounded-xl px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#14B8A6] text-white"
-                      : "bg-white border border-[#F1E4D6] text-[#475569] hover:border-[#F97316]"
+                      ? "bg-[#0284C7] text-white"
+                      : "bg-white border border-[#D9E5F7] text-[#475569] hover:border-[#0057E7]"
                   }`}
                 >
                   {selected ? "✓ Added to Compare" : "+ Compare Course"}
@@ -192,7 +192,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
               <button
                 type="button"
                 onClick={() => setCompareOpen(false)}
-                className="rounded-xl p-2 hover:bg-[#FFF3E8] cursor-pointer"
+                className="rounded-xl p-2 hover:bg-[#EAF2FF] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -200,7 +200,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#F1E4D6]">
+                  <tr className="border-b border-[#D9E5F7]">
                     <th className="py-3 pr-4 text-xs uppercase text-[#64748B]">Feature</th>
                     {compareCourses.map((c) => (
                       <th key={c.id} className="py-3 px-4 font-bold text-[#0F172A]">
@@ -209,7 +209,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1E4D6]">
+                <tbody className="divide-y divide-[#D9E5F7]">
                   <tr>
                     <td className="py-3 pr-4 font-semibold text-[#475569]">Duration</td>
                     {compareCourses.map((c) => (
@@ -231,7 +231,7 @@ export function CoursesCatalogClient({ courses }: { courses: CourseCardData[] })
                   <tr>
                     <td className="py-3 pr-4 font-semibold text-[#475569]">Fee</td>
                     {compareCourses.map((c) => (
-                      <td key={c.id} className="py-3 px-4 font-stat font-bold text-[#F97316]">
+                      <td key={c.id} className="py-3 px-4 font-stat font-bold text-[#0057E7]">
                         {formatCurrency(c.discountPrice ?? c.price)}
                       </td>
                     ))}

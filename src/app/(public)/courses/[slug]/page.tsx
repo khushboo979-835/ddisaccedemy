@@ -66,7 +66,7 @@ export default async function CourseDetailPage({
   const related = allCourses.filter((c) => c.slug !== course.slug).slice(0, 3);
 
   return (
-    <div className="bg-[#FFFBF7]">
+    <div className="bg-[#F8FAFF]">
       <JsonLd
         data={getCourseJsonLd({
           title: course.title,
@@ -79,7 +79,7 @@ export default async function CourseDetailPage({
       />
 
       {/* Hero */}
-      <section className="mesh-gradient border-b border-[#F1E4D6] py-10 sm:py-14">
+      <section className="mesh-gradient border-b border-[#D9E5F7] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -106,14 +106,14 @@ export default async function CourseDetailPage({
               </p>
 
               <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-[#0F172A]">
-                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#F1E4D6]">
-                  <Clock className="h-4 w-4 text-[#F97316]" /> {course.duration}
+                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#D9E5F7]">
+                  <Clock className="h-4 w-4 text-[#0057E7]" /> {course.duration}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#F1E4D6]">
-                  <MonitorPlay className="h-4 w-4 text-[#14B8A6]" /> {course.mode}
+                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#D9E5F7]">
+                  <MonitorPlay className="h-4 w-4 text-[#0284C7]" /> {course.mode}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#F1E4D6]">
-                  <Calendar className="h-4 w-4 text-[#7C3AED]" /> {course.nextBatchDate}
+                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 border border-[#D9E5F7]">
+                  <Calendar className="h-4 w-4 text-[#1D4ED8]" /> {course.nextBatchDate}
                 </span>
               </div>
 
@@ -128,8 +128,8 @@ export default async function CourseDetailPage({
             </div>
 
             {/* Pricing & Batch Card */}
-            <div className="lg:col-span-5 rounded-[32px] border border-[#F1E4D6] bg-white p-7 elevated-shadow">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+            <div className="lg:col-span-5 rounded-[32px] border border-[#D9E5F7] bg-white p-7 elevated-shadow">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                 Patna Cohort Fee &amp; Seat Status
               </p>
               <div className="mt-3 flex items-baseline gap-3">
@@ -143,7 +143,7 @@ export default async function CourseDetailPage({
                 )}
               </div>
               {course.emiInfo && (
-                <p className="mt-1 text-xs font-bold text-[#14B8A6]">{course.emiInfo}</p>
+                <p className="mt-1 text-xs font-bold text-[#0284C7]">{course.emiInfo}</p>
               )}
 
               <ul className="mt-6 space-y-2.5 text-sm text-[#0F172A]">
@@ -155,7 +155,7 @@ export default async function CourseDetailPage({
                 ))}
               </ul>
 
-              <div className="mt-6 rounded-2xl bg-[#FFF3E8] p-4 text-xs font-semibold text-[#C2410C]">
+              <div className="mt-6 rounded-2xl bg-[#EAF2FF] p-4 text-xs font-semibold text-[#003899]">
                 Only {Math.max(1, course.seatsTotal - course.seatsFilled)} seats left for {course.nextBatchDate}
               </div>
 
@@ -185,13 +185,13 @@ export default async function CourseDetailPage({
                 {course.modules.map((mod, idx) => (
                   <div
                     key={idx}
-                    className="rounded-3xl border border-[#F1E4D6] bg-white p-6 soft-shadow"
+                    className="rounded-3xl border border-[#D9E5F7] bg-white p-6 soft-shadow"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-lg font-bold text-[#0F172A]">{mod.title}</h3>
                       <Badge variant="default">{mod.duration}</Badge>
                     </div>
-                    <ul className="mt-4 divide-y divide-[#F1E4D6]">
+                    <ul className="mt-4 divide-y divide-[#D9E5F7]">
                       {mod.lessons.map((lesson, lIdx) => (
                         <li
                           key={lIdx}
@@ -199,9 +199,9 @@ export default async function CourseDetailPage({
                         >
                           <span className="flex items-center gap-2.5 text-[#0F172A]">
                             {lesson.type === "FILE" ? (
-                              <FileText className="h-4 w-4 text-[#7C3AED]" />
+                              <FileText className="h-4 w-4 text-[#1D4ED8]" />
                             ) : (
-                              <PlayCircle className="h-4 w-4 text-[#F97316]" />
+                              <PlayCircle className="h-4 w-4 text-[#0057E7]" />
                             )}
                             {lesson.title}
                             {lesson.isFreePreview && (
@@ -218,7 +218,7 @@ export default async function CourseDetailPage({
             </div>
 
             {/* Live Projects */}
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow">
               <h2 className="text-xl font-extrabold text-[#0F172A]">
                 Live Portfolio Projects You Will Build
               </h2>
@@ -226,9 +226,9 @@ export default async function CourseDetailPage({
                 {course.projects.map((proj, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-4 text-sm font-semibold text-[#0F172A]"
+                    className="flex items-start gap-3 rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-4 text-sm font-semibold text-[#0F172A]"
                   >
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#0057E7]" />
                     {proj}
                   </div>
                 ))}
@@ -236,7 +236,7 @@ export default async function CourseDetailPage({
             </div>
 
             {/* Certificate Preview */}
-            <div className="rounded-[28px] border border-[#F97316]/30 bg-gradient-to-br from-[#FFF3E8] to-white p-7 soft-shadow flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="rounded-[28px] border border-[#0057E7]/30 bg-gradient-to-br from-[#EAF2FF] to-white p-7 soft-shadow flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
                 <Badge variant="primary">QR-Verified Credential</Badge>
                 <h3 className="mt-3 text-xl font-extrabold text-[#0F172A]">
@@ -244,11 +244,11 @@ export default async function CourseDetailPage({
                 </h3>
                 <p className="mt-2 text-sm text-[#475569]">
                   Every graduate receives a unique QR-verifiable certificate hosted on{" "}
-                  <code className="text-[#C2410C]">/verify/[id]</code> that employers can authenticate in 1 click.
+                  <code className="text-[#003899]">/verify/[id]</code> that employers can authenticate in 1 click.
                 </p>
               </div>
-              <div className="flex h-32 w-48 shrink-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#F97316] bg-white p-4 text-center">
-                <Award className="h-9 w-9 text-[#F97316]" />
+              <div className="flex h-32 w-48 shrink-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#0057E7] bg-white p-4 text-center">
+                <Award className="h-9 w-9 text-[#0057E7]" />
                 <p className="mt-1 text-xs font-bold text-[#0F172A]">DDIS CERTIFIED</p>
                 <p className="text-[10px] text-[#64748B]">Sample QR Preview</p>
               </div>
@@ -257,13 +257,13 @@ export default async function CourseDetailPage({
 
           {/* Right Sidebar: Tools + Instructor */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
               <h3 className="text-base font-extrabold text-[#0F172A]">Tools Covered</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {course.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-xl bg-[#FFF3E8] px-3 py-1.5 text-xs font-bold text-[#C2410C]"
+                    className="rounded-xl bg-[#EAF2FF] px-3 py-1.5 text-xs font-bold text-[#003899]"
                   >
                     {tool}
                   </span>
@@ -272,8 +272,8 @@ export default async function CourseDetailPage({
             </div>
 
             {instructor && (
-              <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+              <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                   Course Lead Mentor
                 </p>
                 <div className="mt-4 flex items-center gap-3.5">
@@ -287,7 +287,7 @@ export default async function CourseDetailPage({
                   <div>
                     <Link
                       href={`/faculty/${instructor.slug}`}
-                      className="text-base font-bold text-[#0F172A] hover:text-[#F97316]"
+                      className="text-base font-bold text-[#0F172A] hover:text-[#0057E7]"
                     >
                       {instructor.name}
                     </Link>
@@ -306,7 +306,7 @@ export default async function CourseDetailPage({
       )}
 
       {/* Related Courses */}
-      <section className="py-12 border-t border-[#F1E4D6] bg-white">
+      <section className="py-12 border-t border-[#D9E5F7] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold text-[#0F172A] mb-6">
             Related Programs in Patna

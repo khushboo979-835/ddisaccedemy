@@ -37,7 +37,7 @@ export async function generateMetadata({
     title: page.metaTitle,
     description: page.metaDesc,
     path: `/${page.slug}`,
-    keywords: [page.keyword, "Patna", "Bihar", "Boring Road"],
+    keywords: [page.keyword, "Patna", "Bihar", "Chitragupta Nagar"],
   });
 }
 
@@ -55,7 +55,7 @@ export default async function LocalSeoLandingPage({
   );
 
   return (
-    <div className="bg-[#FFFBF7]">
+    <div className="bg-[#F8FAFF]">
       <JsonLd
         data={[
           getLocalBusinessJsonLd(),
@@ -71,7 +71,7 @@ export default async function LocalSeoLandingPage({
       />
 
       {/* Local SEO Hero */}
-      <section className="mesh-gradient border-b border-[#F1E4D6] py-12">
+      <section className="mesh-gradient border-b border-[#D9E5F7] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: page.keyword, href: `/${page.slug}` }]} />
 
@@ -79,7 +79,7 @@ export default async function LocalSeoLandingPage({
             <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap gap-2">
                 <Badge variant="default">
-                  <MapPin className="h-3.5 w-3.5" /> Boring Road, Patna
+                  <MapPin className="h-3.5 w-3.5" /> Chitragupta Nagar, Patna
                 </Badge>
                 <Badge variant="violet">
                   <Sparkles className="h-3.5 w-3.5" /> {page.badge}
@@ -94,19 +94,19 @@ export default async function LocalSeoLandingPage({
               </p>
 
               <div className="grid gap-3 sm:grid-cols-3 pt-2">
-                <div className="rounded-2xl border border-[#F1E4D6] bg-white p-4">
+                <div className="rounded-2xl border border-[#D9E5F7] bg-white p-4">
                   <p className="text-[11px] font-bold uppercase text-[#64748B]">Duration</p>
                   <p className="mt-1 flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
-                    <Clock className="h-4 w-4 text-[#F97316]" /> {page.duration}
+                    <Clock className="h-4 w-4 text-[#0057E7]" /> {page.duration}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F1E4D6] bg-white p-4">
+                <div className="rounded-2xl border border-[#D9E5F7] bg-white p-4">
                   <p className="text-[11px] font-bold uppercase text-[#64748B]">Course Fee</p>
-                  <p className="mt-1 flex items-center gap-1 font-stat text-sm font-extrabold text-[#F97316]">
+                  <p className="mt-1 flex items-center gap-1 font-stat text-sm font-extrabold text-[#0057E7]">
                     <IndianRupee className="h-4 w-4" /> {formatCurrency(page.fee)}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F1E4D6] bg-white p-4">
+                <div className="rounded-2xl border border-[#D9E5F7] bg-white p-4">
                   <p className="text-[11px] font-bold uppercase text-[#64748B]">Avg Package</p>
                   <p className="mt-1 font-stat text-sm font-extrabold text-[#16A34A]">
                     {page.salaryRange}
@@ -128,7 +128,7 @@ export default async function LocalSeoLandingPage({
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-[32px] border border-[#F1E4D6] bg-white p-7 elevated-shadow">
+            <div className="lg:col-span-5 rounded-[32px] border border-[#D9E5F7] bg-white p-7 elevated-shadow">
               <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">
                 Book Free {page.keyword} Demo
               </h2>
@@ -150,7 +150,7 @@ export default async function LocalSeoLandingPage({
             {page.sections.map((sec, idx) => (
               <div
                 key={idx}
-                className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow"
+                className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow"
               >
                 <h2 className="text-2xl font-extrabold text-[#0F172A]">{sec.heading}</h2>
                 <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-[#475569]">
@@ -163,7 +163,7 @@ export default async function LocalSeoLandingPage({
           </div>
 
           <aside className="lg:col-span-5 space-y-6">
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow">
               <h2 className="text-xl font-extrabold text-[#0F172A]">Syllabus Highlights</h2>
               <ul className="mt-4 space-y-3 text-sm font-semibold text-[#0F172A]">
                 {page.modules.map((m) => (
@@ -175,13 +175,13 @@ export default async function LocalSeoLandingPage({
               </ul>
             </div>
 
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow">
               <h2 className="text-xl font-extrabold text-[#0F172A]">Tools Covered</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {page.tools.map((t) => (
                   <span
                     key={t}
-                    className="rounded-xl bg-[#FFF3E8] px-3 py-1.5 text-xs font-bold text-[#C2410C]"
+                    className="rounded-xl bg-[#EAF2FF] px-3 py-1.5 text-xs font-bold text-[#003899]"
                   >
                     {t}
                   </span>
@@ -189,21 +189,21 @@ export default async function LocalSeoLandingPage({
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow">
               <h2 className="text-base font-extrabold text-[#0F172A]">
                 Nearby Patna Areas We Serve
               </h2>
               <p className="mt-2 text-xs text-[#475569]">
-                Easy commute via Boring Road Crossing from {siteConfig.patnaAreas.join(", ")}.
+                Easy commute via Chitragupta Nagar from {siteConfig.patnaAreas.join(", ")}.
               </p>
-              <div className="mt-4 border-t border-[#F1E4D6] pt-4">
-                <p className="text-xs font-bold uppercase text-[#F97316]">
+              <div className="mt-4 border-t border-[#D9E5F7] pt-4">
+                <p className="text-xs font-bold uppercase text-[#0057E7]">
                   Explore Other Patna Tracks
                 </p>
                 <ul className="mt-2 space-y-1.5 text-xs font-semibold text-[#0F172A]">
                   {otherPages.map((op) => (
                     <li key={op.slug}>
-                      <Link href={`/${op.slug}`} className="hover:text-[#F97316]">
+                      <Link href={`/${op.slug}`} className="hover:text-[#0057E7]">
                         &rarr; {op.keyword}
                       </Link>
                     </li>

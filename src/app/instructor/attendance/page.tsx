@@ -19,11 +19,11 @@ export default function InstructorAttendancePage() {
   return (
     <div className="max-w-2xl space-y-6">
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Bulk Mark Attendance (DDIS-PAT-26A)</h2>
-      <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-3">
+      <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-3">
         {ROSTER.map((name) => (
           <label
             key={name}
-            className="flex items-center justify-between rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] px-4 py-3 text-sm font-bold text-[#0F172A] cursor-pointer"
+            className="flex items-center justify-between rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] px-4 py-3 text-sm font-bold text-[#0F172A] cursor-pointer"
           >
             <span>{name}</span>
             <input

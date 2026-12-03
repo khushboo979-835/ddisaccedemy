@@ -78,18 +78,18 @@ export function EnrollCheckoutClient({ course }: { course: CourseCardData }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 items-start">
-      <div className="lg:col-span-7 rounded-[32px] border border-[#F1E4D6] bg-white p-7 sm:p-9 elevated-shadow">
+      <div className="lg:col-span-7 rounded-[32px] border border-[#D9E5F7] bg-white p-7 sm:p-9 elevated-shadow">
         {/* Stepper */}
         <div className="mb-7 flex items-center gap-3 text-xs font-bold">
-          <span className={`rounded-full px-3 py-1 ${step >= 1 ? "bg-[#F97316] text-white" : "bg-[#FFF3E8]"}`}>
+          <span className={`rounded-full px-3 py-1 ${step >= 1 ? "bg-[#0057E7] text-white" : "bg-[#EAF2FF]"}`}>
             1. Details
           </span>
-          <span className="h-[2px] flex-1 bg-[#F1E4D6]" />
-          <span className={`rounded-full px-3 py-1 ${step >= 2 ? "bg-[#F97316] text-white" : "bg-[#FFF3E8] text-[#64748B]"}`}>
+          <span className="h-[2px] flex-1 bg-[#D9E5F7]" />
+          <span className={`rounded-full px-3 py-1 ${step >= 2 ? "bg-[#0057E7] text-white" : "bg-[#EAF2FF] text-[#64748B]"}`}>
             2. Plan &amp; Pay
           </span>
-          <span className="h-[2px] flex-1 bg-[#F1E4D6]" />
-          <span className={`rounded-full px-3 py-1 ${step === 3 ? "bg-[#16A34A] text-white" : "bg-[#FFF3E8] text-[#64748B]"}`}>
+          <span className="h-[2px] flex-1 bg-[#D9E5F7]" />
+          <span className={`rounded-full px-3 py-1 ${step === 3 ? "bg-[#16A34A] text-white" : "bg-[#EAF2FF] text-[#64748B]"}`}>
             3. Confirmed
           </span>
         </div>
@@ -121,7 +121,7 @@ export function EnrollCheckoutClient({ course }: { course: CourseCardData }) {
                 value={batchMode}
                 onChange={(e) => setBatchMode(e.target.value as "Offline Patna" | "Live Hybrid")}
               >
-                <option value="Offline Patna">Offline Patna (Boring Road Campus)</option>
+                <option value="Offline Patna">Offline Patna (Chitragupta Nagar Campus)</option>
                 <option value="Live Hybrid">Live Interactive Hybrid</option>
               </Select>
             </div>
@@ -139,10 +139,10 @@ export function EnrollCheckoutClient({ course }: { course: CourseCardData }) {
                 type="button"
                 onClick={() => setPlanType("FULL")}
                 className={`rounded-2xl border p-4 text-left cursor-pointer ${
-                  planType === "FULL" ? "border-[#F97316] bg-[#FFF3E8]" : "border-[#F1E4D6]"
+                  planType === "FULL" ? "border-[#0057E7] bg-[#EAF2FF]" : "border-[#D9E5F7]"
                 }`}
               >
-                <p className="text-xs font-bold text-[#C2410C]">One-Time Full Fee</p>
+                <p className="text-xs font-bold text-[#003899]">One-Time Full Fee</p>
                 <p className="font-stat mt-1 text-2xl font-extrabold text-[#0F172A]">
                   {formatCurrency(basePrice)}
                 </p>
@@ -151,10 +151,10 @@ export function EnrollCheckoutClient({ course }: { course: CourseCardData }) {
                 type="button"
                 onClick={() => setPlanType("EMI_3")}
                 className={`rounded-2xl border p-4 text-left cursor-pointer ${
-                  planType === "EMI_3" ? "border-[#F97316] bg-[#FFF3E8]" : "border-[#F1E4D6]"
+                  planType === "EMI_3" ? "border-[#0057E7] bg-[#EAF2FF]" : "border-[#D9E5F7]"
                 }`}
               >
-                <p className="text-xs font-bold text-[#14B8A6]">3-Month 0% Split EMI</p>
+                <p className="text-xs font-bold text-[#0284C7]">3-Month 0% Split EMI</p>
                 <p className="font-stat mt-1 text-2xl font-extrabold text-[#0F172A]">
                   {formatCurrency(Math.ceil(basePrice / 3))}/mo
                 </p>
@@ -202,13 +202,13 @@ export function EnrollCheckoutClient({ course }: { course: CourseCardData }) {
       </div>
 
       {/* Summary Card */}
-      <aside className="lg:col-span-5 rounded-[32px] border border-[#F1E4D6] bg-white p-7 soft-shadow space-y-4">
+      <aside className="lg:col-span-5 rounded-[32px] border border-[#D9E5F7] bg-white p-7 soft-shadow space-y-4">
         <Badge variant="default">{course.category}</Badge>
         <h3 className="text-xl font-extrabold text-[#0F172A]">{course.title}</h3>
         <p className="text-xs text-[#475569]">{course.duration} • {course.nextBatchDate}</p>
-        <div className="border-t border-[#F1E4D6] pt-4 flex items-center justify-between">
+        <div className="border-t border-[#D9E5F7] pt-4 flex items-center justify-between">
           <span className="text-sm font-semibold text-[#475569]">Amount Payable Now</span>
-          <span className="font-stat text-2xl font-extrabold text-[#F97316]">
+          <span className="font-stat text-2xl font-extrabold text-[#0057E7]">
             {formatCurrency(payable)}
           </span>
         </div>

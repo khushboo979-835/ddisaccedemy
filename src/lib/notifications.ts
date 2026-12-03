@@ -18,7 +18,7 @@ export async function sendTransactionalEmail({
   }
   try {
     await resend.emails.send({
-      from: process.env.EMAIL_FROM || "DDIS Academy <admissions@ddisacademy.com>",
+      from: process.env.EMAIL_FROM || "DDIS Academy <digitaldeveloperinfinitysoluti@gmail.com>",
       to,
       subject,
       html,

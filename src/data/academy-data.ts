@@ -66,7 +66,7 @@ export const COURSES_DATA: CourseCardData[] = [
     featured: true,
     rating: 4.9,
     studentsCount: 1420,
-    nextBatchDate: "Monday, 10:00 AM (Boring Road)",
+    nextBatchDate: "Monday, 10:00 AM (Chitragupta Nagar)",
     instructorName: "Aarav Verma",
     instructorSlug: "aarav-verma",
     modules: [
@@ -116,7 +116,7 @@ export const COURSES_DATA: CourseCardData[] = [
       },
       {
         question: "Are classes offline in Patna or online?",
-        answer: "Both! Attend offline at our Boring Road, Patna campus or join live hybrid batches.",
+        answer: "Both! Attend offline at our Chitragupta Nagar, Patna campus or join live hybrid batches.",
       },
     ],
   },
@@ -710,11 +710,11 @@ export const STUDENTS_DATA: StudentCardData[] = [
     photo: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop",
     batchCode: "DDIS-PAT-26A",
     courseName: "Elite Career Program",
-    bio: "Performance marketer from Boring Road, Patna specializing in Google Ads & AI funnel automation.",
+    bio: "Performance marketer from Chitragupta Nagar, Patna specializing in Google Ads & AI funnel automation.",
     skills: ["Google Ads", "Meta Ads", "ChatGPT", "GA4"],
     projects: [
       { title: "Patna Dental Clinic Lead Engine", summary: "Generated 180+ qualified leads at ₹68 CPL.", metric: "4.2x ROAS" },
-      { title: "Local Bakery GMB Sprint", summary: "Ranked #1 on Boring Road Maps in 28 days.", metric: "+240% Calls" },
+      { title: "Local Bakery GMB Sprint", summary: "Ranked #1 on Chitragupta Nagar Maps in 28 days.", metric: "+240% Calls" },
     ],
     certificatesCount: 6,
     placementStatus: "PLACED",
@@ -910,7 +910,7 @@ export const TESTIMONIALS_DATA: TestimonialCardData[] = [
     course: "Elite Career Program",
     rating: 5,
     quote:
-      "Joining DDIS Academy in Boring Road changed my career. Running live Google & Meta campaigns with real budgets gave me confidence during interviews.",
+      "Joining DDIS Academy in Chitragupta Nagar changed my career. Running live Google & Meta campaigns with real budgets gave me confidence during interviews.",
     photo: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&h=300&fit=crop",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
   },
@@ -959,7 +959,7 @@ export const BLOG_POSTS_DATA: BlogPostData[] = [
       "A transparent breakdown of digital marketing course fees in Patna, average fresher salaries, AI skills employers demand, and how to pick the right institute.",
     content: `## Why Digital Marketing & AI Careers Are Booming in Patna
 
-Over the past three years, Patna has transformed from a traditional coaching hub into a fast-growing digital commerce and startup ecosystem. Local hospitals, coaching brands, real-estate developers across Bailey Road and Boring Road, and Bihar D2C founders now actively hire performance marketers, SEO specialists, and AI content strategists.
+Over the past three years, Patna has transformed from a traditional coaching hub into a fast-growing digital commerce and startup ecosystem. Local hospitals, coaching brands, real-estate developers across Bailey Road and Chitragupta Nagar, and Bihar D2C founders now actively hire performance marketers, SEO specialists, and AI content strategists.
 
 ### Average Digital Marketing Course Fees in Patna
 
@@ -977,7 +977,7 @@ Freshers starting out in Patna or remote hybrid roles typically earn **₹3.2 LP
 1. **Live Budget Practice:** Never settle for slide-only theory. Ensure you launch real Google and Meta campaigns.
 2. **AI-First Curriculum:** Prompt engineering, Midjourney creatives, and Make.com CRM workflows are mandatory in 2026.
 3. **Verified Placements & Public Student Portfolios:** Check real student profiles and recruiter networks.
-4. **Structured LMS + Offline Mentorship:** Having recorded revisions alongside in-person Boring Road lab sessions ensures you never fall behind.`,
+4. **Structured LMS + Offline Mentorship:** Having recorded revisions alongside in-person Chitragupta Nagar lab sessions ensures you never fall behind.`,
     category: "Career Guide",
     categorySlug: "career-guide",
     coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=600&fit=crop",
@@ -1022,10 +1022,10 @@ Combine classic SEO & analytics telemetry with AI summarization to spot conversi
     slug: "local-seo-google-business-profile-patna-guide",
     title: "How to Rank #1 on Google Maps in Patna: Complete GMB SEO Checklist",
     excerpt:
-      "Step-by-step local SEO playbook to dominate 'near me' searches across Boring Road, Kankarbagh, and Bailey Road.",
+      "Step-by-step local SEO playbook to dominate 'near me' searches across Chitragupta Nagar, Kankarbagh, and Bailey Road.",
     content: `## Dominating Local Intent in Patna
 
-When someone searches 'best dental clinic in Boring Road' or 'digital marketing institute in Patna', Google's Local 3-Pack captures over 60% of clicks.
+When someone searches 'best dental clinic in Chitragupta Nagar' or 'digital marketing institute in Patna', Google's Local 3-Pack captures over 60% of clicks.
 
 ### Step 1: Exact NAP & Category Precision
 Keep your Business Name, Address, and Phone (NAP) identical across your website footer, LocalBusiness JSON-LD schema, Justdial, Sulekha, and Google Business Profile.
@@ -1104,7 +1104,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     question: "Which is the best AI & Digital Marketing institute in Patna?",
     answer:
-      "DDIS Academy on Boring Road, Patna is rated 4.9/5 by 480+ learners for its AI-first curriculum, live ad-budget labs, dedicated LMS portal, guaranteed internship, and active placement cell.",
+      "DDIS Academy on Chitragupta Nagar, Patna is rated 4.9/5 by 480+ learners for its AI-first curriculum, live ad-budget labs, dedicated LMS portal, guaranteed internship, and active placement cell.",
   },
   {
     question: "What is the duration and fee of the Digital Marketing course in Patna?",
@@ -1119,7 +1119,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     question: "Can I attend classes offline in Patna or join live online?",
     answer:
-      "You can attend offline classroom labs at our Boring Road Crossing, Patna campus, join live interactive Zoom batches from anywhere in Bihar, or switch between both in our hybrid mode.",
+      "You can attend offline classroom labs at our Chitragupta Nagar, Patna campus, join live interactive Zoom batches from anywhere in Bihar, or switch between both in our hybrid mode.",
   },
   {
     question: "Who is eligible for the AI & Digital Marketing course?",
@@ -1149,7 +1149,7 @@ export const EVENTS_DATA = [
     slug: "ai-marketing-career-bootcamp-patna",
     title: "Free Live Workshop: Build Your First AI Ad Funnel in 90 Minutes",
     description:
-      "Hands-on weekend masterclass at Boring Road, Patna + Live Zoom. Learn ChatGPT ad scripting, Canva AI design, and Meta lead generation.",
+      "Hands-on weekend masterclass at Chitragupta Nagar, Patna + Live Zoom. Learn ChatGPT ad scripting, Canva AI design, and Meta lead generation.",
     dateLabel: "This Saturday • 11:00 AM IST",
     mode: "Patna Campus + Live",
     speaker: "Aarav Verma & Neha Kulkarni",
@@ -1201,7 +1201,7 @@ export const RESOURCES_DATA = [
 export const GALLERY_DATA = [
   {
     id: "g1",
-    title: "Boring Road Classroom Live Ads Lab",
+    title: "Chitragupta Nagar Classroom Live Ads Lab",
     category: "Campus",
     mediaUrl: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop",
   },

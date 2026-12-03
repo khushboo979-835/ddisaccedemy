@@ -20,7 +20,7 @@ export default function AdminSettingsPage() {
           e.preventDefault();
           setSaved(true);
         }}
-        className="rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow space-y-4"
+        className="rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow space-y-4"
       >
         <div>
           <label className="text-xs font-bold text-[#0F172A]">Academy Name</label>

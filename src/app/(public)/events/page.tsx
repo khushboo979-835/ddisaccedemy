@@ -17,21 +17,21 @@ export default function EventsPage() {
   const events = getEvents();
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "Events & Workshops", href: "/events" }]} />
         <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
           Free AI &amp; Marketing Workshops
         </h1>
         <p className="mt-3 max-w-2xl text-base text-[#475569]">
-          Attend live weekend bootcamps at our Boring Road campus or online.
+          Attend live weekend bootcamps at our Chitragupta Nagar campus or online.
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {events.map((ev) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-[28px] border border-[#F1E4D6] bg-white p-7 soft-shadow"
+              className="flex flex-col justify-between rounded-[28px] border border-[#D9E5F7] bg-white p-7 soft-shadow"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -45,13 +45,13 @@ export default function EventsPage() {
 
                 <div className="mt-5 space-y-2 text-xs font-semibold text-[#475569]">
                   <p className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-[#F97316]" /> {ev.dateLabel}
+                    <Calendar className="h-4 w-4 text-[#0057E7]" /> {ev.dateLabel}
                   </p>
                   <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-[#14B8A6]" /> {ev.mode}
+                    <MapPin className="h-4 w-4 text-[#0284C7]" /> {ev.mode}
                   </p>
                   <p className="flex items-center gap-2">
-                    <User className="h-4 w-4 text-[#7C3AED]" /> Speaker: {ev.speaker}
+                    <User className="h-4 w-4 text-[#1D4ED8]" /> Speaker: {ev.speaker}
                   </p>
                 </div>
               </div>

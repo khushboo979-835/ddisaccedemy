@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fffbf7;
+  --bg: #F8FAFF;
   --surface: #ffffff;
-  --soft: #fff3e8;
-  --primary: #f97316;
-  --primary-dark: #c2410c;
+  --soft: #EAF2FF;
+  --primary: #0057E7;
+  --primary-dark: #003899;
   --ink: #0f172a;
   --muted: #475569;
-  --teal: #14b8a6;
-  --violet: #7c3aed;
+  --teal: #0284C7;
+  --violet: #1D4ED8;
   --success: #16a34a;
   --warning: #f59e0b;
-  --border: #f1e4d6;
+  --border: #D9E5F7;
   --radius-card: 1.5rem;
   --radius-hero: 2rem;
-  --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(249, 115, 22, 0.08);
-  --shadow-elevated: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(249, 115, 22, 0.12);
+  --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(0, 87, 231, 0.08);
+  --shadow-elevated: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(0, 87, 231, 0.12);
 }
 
 @theme inline {
@@ -76,9 +76,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .mesh-gradient {
   background-image:
-    radial-gradient(at 14% 18%, rgba(249, 115, 22, 0.16) 0px, transparent 52%),
-    radial-gradient(at 86% 12%, rgba(124, 58, 237, 0.12) 0px, transparent 48%),
-    radial-gradient(at 78% 82%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+    radial-gradient(at 14% 18%, rgba(0, 87, 231, 0.16) 0px, transparent 52%),
+    radial-gradient(at 86% 12%, rgba(29, 78, 216, 0.12) 0px, transparent 48%),
+    radial-gradient(at 78% 82%, rgba(2, 132, 199, 0.14) 0px, transparent 50%),
     radial-gradient(at 20% 85%, rgba(255, 243, 232, 0.9) 0px, transparent 55%);
 }
 

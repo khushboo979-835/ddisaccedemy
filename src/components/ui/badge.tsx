@@ -7,14 +7,14 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#FFF3E8] text-[#C2410C] border border-[#F97316]/20",
-        primary: "bg-[#F97316] text-white",
-        teal: "bg-[#14B8A6]/12 text-[#0F766E] border border-[#14B8A6]/25",
-        violet: "bg-[#7C3AED]/12 text-[#6D28D9] border border-[#7C3AED]/25",
+        default: "bg-[#EAF2FF] text-[#003899] border border-[#0057E7]/20",
+        primary: "bg-[#0057E7] text-white",
+        teal: "bg-[#0284C7]/12 text-[#0369A1] border border-[#0284C7]/25",
+        violet: "bg-[#1D4ED8]/12 text-[#1E40AF] border border-[#1D4ED8]/25",
         success: "bg-[#16A34A]/12 text-[#15803D] border border-[#16A34A]/25",
         warning: "bg-[#F59E0B]/15 text-[#B45309] border border-[#F59E0B]/30",
         dark: "bg-[#0F172A] text-white",
-        outline: "border border-[#F1E4D6] bg-white text-[#475569]",
+        outline: "border border-[#D9E5F7] bg-white text-[#475569]",
       },
     },
     defaultVariants: {

@@ -21,7 +21,7 @@ export function FaqSection({
       <JsonLd data={getFaqJsonLd(faqs)} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
             Got Questions?
           </p>
           <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -35,23 +35,23 @@ export function FaqSection({
             return (
               <div
                 key={idx}
-                className="overflow-hidden rounded-2xl border border-[#F1E4D6] bg-white soft-shadow"
+                className="overflow-hidden rounded-2xl border border-[#D9E5F7] bg-white soft-shadow"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-bold text-[#0F172A] hover:text-[#F97316] transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-bold text-[#0F172A] hover:text-[#0057E7] transition-colors cursor-pointer"
                 >
                   <span className="text-sm sm:text-base">{faq.question}</span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#F97316] transition-transform duration-200 ${
+                    className={`h-5 w-5 shrink-0 text-[#0057E7] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-[#F1E4D6] bg-[#FFFBF7] px-6 py-4 text-sm leading-relaxed text-[#475569]">
+                  <div className="border-t border-[#D9E5F7] bg-[#F8FAFF] px-6 py-4 text-sm leading-relaxed text-[#475569]">
                     {faq.answer}
                   </div>
                 )}

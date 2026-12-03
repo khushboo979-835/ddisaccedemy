@@ -17,8 +17,8 @@ export default function GlobalError({
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center px-4">
-      <div className="max-w-md rounded-[32px] border border-[#F1E4D6] bg-white p-8 text-center soft-shadow">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF3E8] text-[#F97316]">
+      <div className="max-w-md rounded-[32px] border border-[#D9E5F7] bg-white p-8 text-center soft-shadow">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF2FF] text-[#0057E7]">
           <AlertTriangle className="h-7 w-7" />
         </div>
         <h2 className="mt-4 text-xl font-bold text-[#0F172A]">

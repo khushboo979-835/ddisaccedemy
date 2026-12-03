@@ -6,45 +6,50 @@ import { LeadForm } from "@/components/forms/LeadForm";
 import { LocationMapSection } from "@/components/sections/LocationMapSection";
 
 export const metadata = createMetadata({
-  title: "Contact DDIS Academy Patna | Boring Road Campus",
+  title: "Contact DDIS Academy Patna | Chitragupta Nagar Campus",
   description:
-    "Visit DDIS Academy at Boring Road Crossing, Patna or call +91 98765 43210 for AI & Digital Marketing course fees, batch timings & demo classes.",
+    "Visit DDIS Academy at Chitragupta Nagar, Patna or call +91 75440 65425 for AI & Digital Marketing course fees, batch timings & demo classes.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#FFFBF7]">
+    <div className="bg-[#F8FAFF]">
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "Contact Us", href: "/contact" }]} />
 
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                 Admissions &amp; Career Desk
               </p>
               <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
                 Connect with DDIS Academy Patna
               </h1>
               <p className="text-sm sm:text-base text-[#475569]">
-                Walk into our Boring Road Crossing campus for a free career counselling
+                Walk into our Chitragupta Nagar campus for a free career counselling
                 session, or drop a message below.
               </p>
 
-              <div className="space-y-4 rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow text-sm">
+              <div className="space-y-4 rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow text-sm">
                 <p className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0057E7]" />
                   <span>{siteConfig.address.full}</span>
                 </p>
-                <a href={siteConfig.phoneHref} className="flex items-center gap-3 font-semibold text-[#0F172A]">
-                  <Phone className="h-5 w-5 text-[#F97316]" /> {siteConfig.phone}
-                </a>
-                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 font-semibold text-[#0F172A]">
-                  <Mail className="h-5 w-5 text-[#F97316]" /> {siteConfig.email}
+                <div className="space-y-2">
+                  <a href={siteConfig.phoneHref} className="flex items-center gap-3 font-semibold text-[#0F172A] hover:text-[#0057E7]">
+                    <Phone className="h-5 w-5 text-[#0057E7]" /> {siteConfig.phone}
+                  </a>
+                  <a href={siteConfig.secondaryPhoneHref} className="flex items-center gap-3 font-semibold text-[#0F172A] hover:text-[#0057E7]">
+                    <Phone className="h-5 w-5 text-[#0057E7]" /> {siteConfig.secondaryPhone}
+                  </a>
+                </div>
+                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 font-semibold text-[#0F172A] break-all">
+                  <Mail className="h-5 w-5 shrink-0 text-[#0057E7]" /> {siteConfig.email}
                 </a>
                 <p className="flex items-center gap-3 text-[#475569]">
-                  <Clock className="h-5 w-5 text-[#F97316]" /> {siteConfig.hours}
+                  <Clock className="h-5 w-5 text-[#0057E7]" /> {siteConfig.hours}
                 </p>
                 <a
                   href={getWhatsAppUrl()}
@@ -57,7 +62,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-[32px] border border-[#F1E4D6] bg-white p-8 elevated-shadow">
+            <div className="lg:col-span-7 rounded-[32px] border border-[#D9E5F7] bg-white p-8 elevated-shadow">
               <h2 className="text-xl font-extrabold text-[#0F172A] mb-4">
                 Send Us a Message
               </h2>

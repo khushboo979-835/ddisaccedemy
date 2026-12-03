@@ -56,7 +56,7 @@ export function DataTable<TData extends Record<string, unknown>>({
   };
 
   return (
-    <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-5 soft-shadow space-y-4">
+    <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-5 soft-shadow space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
@@ -76,7 +76,7 @@ export function DataTable<TData extends Record<string, unknown>>({
         <table className="w-full text-left text-sm">
           <thead>
             {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} className="border-b border-[#F1E4D6] text-xs uppercase text-[#64748B]">
+              <tr key={hg.id} className="border-b border-[#D9E5F7] text-xs uppercase text-[#64748B]">
                 {hg.headers.map((header) => (
                   <th key={header.id} className="py-3 pr-4">
                     {header.isPlaceholder
@@ -87,9 +87,9 @@ export function DataTable<TData extends Record<string, unknown>>({
               </tr>
             ))}
           </thead>
-          <tbody className="divide-y divide-[#F1E4D6]">
+          <tbody className="divide-y divide-[#D9E5F7]">
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-[#FFFBF7]">
+              <tr key={row.id} className="hover:bg-[#F8FAFF]">
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id} className="py-3 pr-4">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

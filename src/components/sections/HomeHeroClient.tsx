@@ -17,12 +17,12 @@ export function HomeHeroClient() {
           onClick={() => setBrochureOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-[32px] border border-[#F1E4D6] bg-white p-7 elevated-shadow"
+            className="w-full max-w-md rounded-[32px] border border-[#D9E5F7] bg-white p-7 elevated-shadow"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                   Instant PDF Syllabus
                 </p>
                 <h3 className="mt-1 text-xl font-extrabold text-[#0F172A]">
@@ -32,7 +32,7 @@ export function HomeHeroClient() {
               <button
                 type="button"
                 onClick={() => setBrochureOpen(false)}
-                className="rounded-xl p-2 hover:bg-[#FFF3E8] cursor-pointer"
+                className="rounded-xl p-2 hover:bg-[#EAF2FF] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />

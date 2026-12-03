@@ -7,17 +7,17 @@ export function CtaBandSection() {
   return (
     <section className="py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] p-8 sm:p-14 text-white elevated-shadow">
+        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-[#0057E7] via-[#0047C4] to-[#003899] p-8 sm:p-14 text-white elevated-shadow">
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-orange-100">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-100">
                 Limited Batch Seats • Patna Campus &amp; Live Hybrid
               </p>
               <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
                 Ready to Start Your AI &amp; Digital Marketing Career?
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-orange-50">
-                Attend a free 60-minute demo class with our lead mentors in Boring Road,
+              <p className="mt-3 text-sm sm:text-base text-blue-50">
+                Attend a free 60-minute demo class with our lead mentors in Chitragupta Nagar,
                 Patna or online—and get your personalized career roadmap.
               </p>
             </div>

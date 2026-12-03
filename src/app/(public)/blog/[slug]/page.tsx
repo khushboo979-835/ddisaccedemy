@@ -52,7 +52,7 @@ export default async function BlogDetailPage({
   const blocks = post.content.split("\n\n");
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <JsonLd
         data={getArticleJsonLd({
           title: post.title,
@@ -73,7 +73,7 @@ export default async function BlogDetailPage({
         />
 
         <div className="grid gap-10 lg:grid-cols-12 items-start">
-          <article className="lg:col-span-8 rounded-[32px] border border-[#F1E4D6] bg-white p-6 sm:p-10 soft-shadow">
+          <article className="lg:col-span-8 rounded-[32px] border border-[#D9E5F7] bg-white p-6 sm:p-10 soft-shadow">
             <Badge variant="primary">{post.category}</Badge>
             <h1 className="mt-4 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
               {post.title}
@@ -81,11 +81,11 @@ export default async function BlogDetailPage({
 
             <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-[#64748B]">
               <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
-                <User className="h-4 w-4 text-[#F97316]" /> {post.authorName} ({post.authorRole})
+                <User className="h-4 w-4 text-[#0057E7]" /> {post.authorName} ({post.authorRole})
               </span>
               <span>{formatDate(post.publishedAt)}</span>
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5 text-[#14B8A6]" /> {post.readTime}
+                <Clock className="h-3.5 w-3.5 text-[#0284C7]" /> {post.readTime}
               </span>
             </div>
 
@@ -117,11 +117,11 @@ export default async function BlogDetailPage({
               })}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-2 border-t border-[#F1E4D6] pt-6">
+            <div className="mt-8 flex flex-wrap gap-2 border-t border-[#D9E5F7] pt-6">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-xl bg-[#FFF3E8] px-3 py-1 text-xs font-bold text-[#C2410C]"
+                  className="rounded-xl bg-[#EAF2FF] px-3 py-1 text-xs font-bold text-[#003899]"
                 >
                   #{tag}
                 </span>
@@ -130,8 +130,8 @@ export default async function BlogDetailPage({
           </article>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 elevated-shadow">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 elevated-shadow">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">
                 Free Patna Demo Class
               </p>
               <h2 className="mt-1 text-lg font-extrabold text-[#0F172A] mb-4">
@@ -140,21 +140,21 @@ export default async function BlogDetailPage({
               <LeadForm source={`BLOG_${post.slug}`} ctaLabel="Book Free Demo" />
             </div>
 
-            <div className="rounded-[28px] border border-[#F1E4D6] bg-[#0F172A] p-6 text-white">
+            <div className="rounded-[28px] border border-[#D9E5F7] bg-[#0F172A] p-6 text-white">
               <h3 className="text-base font-bold">Popular Patna Courses</h3>
               <ul className="mt-3 space-y-2 text-xs text-slate-300">
                 <li>
-                  <Link href="/digital-marketing-course-in-patna" className="hover:text-[#F97316]">
+                  <Link href="/digital-marketing-course-in-patna" className="hover:text-[#0057E7]">
                     &rarr; Digital Marketing Course in Patna
                   </Link>
                 </li>
                 <li>
-                  <Link href="/ai-course-in-patna" className="hover:text-[#F97316]">
+                  <Link href="/ai-course-in-patna" className="hover:text-[#0057E7]">
                     &rarr; AI Course in Patna
                   </Link>
                 </li>
                 <li>
-                  <Link href="/seo-course-in-patna" className="hover:text-[#F97316]">
+                  <Link href="/seo-course-in-patna" className="hover:text-[#0057E7]">
                     &rarr; SEO Course in Patna
                   </Link>
                 </li>

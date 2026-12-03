@@ -10,7 +10,7 @@ const PROJECTS = [
   },
   {
     title: "Local Bakery Google Maps Sprint",
-    metric: "#1 Local Pack in Boring Road",
+    metric: "#1 Local Pack in Chitragupta Nagar",
     status: "IN_REVIEW",
     summary: "Optimized GMB categories, weekly posts, citations & review QR flow.",
   },
@@ -26,13 +26,13 @@ export default function StudentProjectsPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {PROJECTS.map((p) => (
-          <div key={p.title} className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+          <div key={p.title} className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
             <div className="flex items-center justify-between">
               <Badge variant={p.status === "APPROVED" ? "success" : "warning"}>{p.status}</Badge>
-              <span className="font-stat text-xs font-bold text-[#14B8A6]">{p.metric}</span>
+              <span className="font-stat text-xs font-bold text-[#0284C7]">{p.metric}</span>
             </div>
             <h3 className="mt-3 text-lg font-extrabold text-[#0F172A] flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-[#F97316]" /> {p.title}
+              <Sparkles className="h-4 w-4 text-[#0057E7]" /> {p.title}
             </h3>
             <p className="mt-2 text-sm text-[#475569]">{p.summary}</p>
           </div>

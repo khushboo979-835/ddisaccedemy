@@ -28,7 +28,7 @@ export default async function BlogCategoryPage({
   const title = filtered[0]?.category || slug.replace(/-/g, " ").toUpperCase();
 
   return (
-    <div className="bg-[#FFFBF7] py-10">
+    <div className="bg-[#F8FAFF] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[

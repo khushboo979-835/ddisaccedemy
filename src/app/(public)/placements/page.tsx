@@ -27,8 +27,8 @@ export default async function PlacementsPage() {
   const placements = await getPlacements();
 
   return (
-    <div className="bg-[#FFFBF7]">
-      <section className="mesh-gradient border-b border-[#F1E4D6] py-12">
+    <div className="bg-[#F8FAFF]">
+      <section className="mesh-gradient border-b border-[#D9E5F7] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "Placements", href: "/placements" }]} />
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -53,12 +53,12 @@ export default async function PlacementsPage() {
         </div>
       </section>
 
-      <section className="border-b border-[#F1E4D6] bg-white py-4">
+      <section className="border-b border-[#D9E5F7] bg-white py-4">
         <Marquee>
           {HIRING_PARTNERS.map((b) => (
             <span
               key={b}
-              className="rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] px-5 py-2 text-sm font-bold text-[#0F172A]"
+              className="rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] px-5 py-2 text-sm font-bold text-[#0F172A]"
             >
               {b}
             </span>
@@ -69,7 +69,7 @@ export default async function PlacementsPage() {
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* 5-step process */}
-          <div className="mb-12 rounded-[32px] border border-[#F1E4D6] bg-white p-7 soft-shadow">
+          <div className="mb-12 rounded-[32px] border border-[#D9E5F7] bg-white p-7 soft-shadow">
             <h2 className="text-xl font-extrabold text-[#0F172A]">
               Our 5-Step Patna Placement Engine
             </h2>
@@ -77,7 +77,7 @@ export default async function PlacementsPage() {
               {PROCESS.map((step) => (
                 <div
                   key={step}
-                  className="flex items-start gap-2 rounded-2xl bg-[#FFFBF7] border border-[#F1E4D6] p-3.5 text-xs font-bold text-[#0F172A]"
+                  className="flex items-start gap-2 rounded-2xl bg-[#F8FAFF] border border-[#D9E5F7] p-3.5 text-xs font-bold text-[#0F172A]"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" />
                   <span>{step}</span>
@@ -89,9 +89,9 @@ export default async function PlacementsPage() {
           <PlacementsGridClient placements={placements} />
 
           {/* Upcoming Drive */}
-          <div className="mt-12 rounded-[28px] border border-[#F97316]/30 bg-[#FFF3E8] p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-12 rounded-[28px] border border-[#0057E7]/30 bg-[#EAF2FF] p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <Calendar className="h-6 w-6 text-[#F97316] shrink-0 mt-1" />
+              <Calendar className="h-6 w-6 text-[#0057E7] shrink-0 mt-1" />
               <div>
                 <h3 className="text-lg font-extrabold text-[#0F172A]">
                   Upcoming Patna Campus Placement Drive • Next Friday

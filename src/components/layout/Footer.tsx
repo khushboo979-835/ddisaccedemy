@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone, Star } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
@@ -14,21 +15,27 @@ const patnaCourses = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#F1E4D6] bg-[#0F172A] text-slate-300">
+    <footer className="border-t border-[#D9E5F7] bg-[#0F172A] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand + NAP */}
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F97316] text-white font-extrabold text-lg">
-                D
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#0057E7] bg-white shadow">
+                <Image
+                  src={siteConfig.logo}
+                  alt="DDIS Academy Logo"
+                  width={48}
+                  height={48}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div>
                 <span className="block text-base font-extrabold text-white">
                   {siteConfig.name}
                 </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#F97316]">
-                  Patna, Bihar
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+                  Learn • Develop • Grow
                 </span>
               </div>
             </Link>
@@ -39,21 +46,28 @@ export function Footer() {
 
             <div className="mt-5 space-y-2.5 text-sm">
               <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <span>{siteConfig.address.full}</span>
               </p>
               <a
                 href={siteConfig.phoneHref}
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#F97316]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <span>{siteConfig.phone}</span>
               </a>
               <a
-                href={`mailto:${siteConfig.email}`}
+                href={siteConfig.secondaryPhoneHref}
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#F97316]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <span>{siteConfig.secondaryPhone}</span>
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="flex items-center gap-2.5 hover:text-white transition-colors break-all"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <span>{siteConfig.email}</span>
               </a>
             </div>
@@ -64,7 +78,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#F97316] text-white transition-colors text-xs font-bold"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#0057E7] text-white transition-colors text-xs font-bold"
               >
                 IG
               </a>
@@ -73,7 +87,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#F97316] text-white transition-colors text-xs font-bold"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#0057E7] text-white transition-colors text-xs font-bold"
               >
                 FB
               </a>
@@ -82,7 +96,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#F97316] text-white transition-colors text-xs font-bold"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#0057E7] text-white transition-colors text-xs font-bold"
               >
                 IN
               </a>
@@ -91,7 +105,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#F97316] text-white transition-colors text-xs font-bold"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 hover:bg-[#0057E7] text-white transition-colors text-xs font-bold"
               >
                 YT
               </a>
@@ -116,7 +130,7 @@ export function Footer() {
                 { label: "Hire From Us", href: "/hire-from-us" },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-[#F97316] transition-colors">
+                  <Link href={item.href} className="hover:text-[#0057E7] transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -132,18 +146,18 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {patnaCourses.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-[#F97316] transition-colors">
+                  <Link href={item.href} className="hover:text-[#0057E7] transition-colors">
                     {item.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/fees" className="hover:text-[#F97316] transition-colors">
+                <Link href="/fees" className="hover:text-[#0057E7] transition-colors">
                   Course Fees &amp; EMI
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#F97316] transition-colors">
+                <Link href="/faq" className="hover:text-[#0057E7] transition-colors">
                   Frequently Asked Questions
                 </Link>
               </li>
@@ -171,23 +185,23 @@ export function Footer() {
                 href={siteConfig.gmb.reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#F97316] hover:text-white transition-colors"
+                className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#0057E7] hover:text-white transition-colors"
               >
                 Review us on Google
               </a>
             </div>
 
             <div className="mt-4 space-y-2 text-sm">
-              <Link href="/student/dashboard" className="block hover:text-[#F97316]">
+              <Link href="/student/dashboard" className="block hover:text-[#0057E7]">
                 Student LMS Portal
               </Link>
-              <Link href="/instructor/dashboard" className="block hover:text-[#F97316]">
+              <Link href="/instructor/dashboard" className="block hover:text-[#0057E7]">
                 Instructor Panel
               </Link>
-              <Link href="/admin/dashboard" className="block hover:text-[#F97316]">
+              <Link href="/admin/dashboard" className="block hover:text-[#0057E7]">
                 Admin Console
               </Link>
-              <Link href="/blog" className="block hover:text-[#F97316]">
+              <Link href="/blog" className="block hover:text-[#0057E7]">
                 Career &amp; SEO Blog
               </Link>
             </div>

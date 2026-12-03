@@ -14,7 +14,7 @@ export const metadata = createMetadata({
 export default function FaqPage() {
   const faqs = getFaqs();
   return (
-    <div className="bg-[#FFFBF7] pt-10">
+    <div className="bg-[#F8FAFF] pt-10">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ name: "FAQ", href: "/faq" }]} />
       </div>

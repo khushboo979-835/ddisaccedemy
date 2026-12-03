@@ -57,7 +57,7 @@ export default async function HomePage() {
       <HomeHeroClient />
 
       {/* 2. Trust Marquee */}
-      <section className="border-y border-[#F1E4D6] bg-white py-5">
+      <section className="border-y border-[#D9E5F7] bg-white py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-3 text-center">
           <p className="text-[11px] font-bold uppercase tracking-widest text-[#64748B]">
             Hiring Partners &amp; Industry Tools Taught at DDIS Patna
@@ -67,9 +67,9 @@ export default async function HomePage() {
           {HIRING_PARTNERS.map((brand) => (
             <div
               key={brand}
-              className="flex items-center gap-2 rounded-2xl border border-[#F1E4D6] bg-[#FFFBF7] px-5 py-2.5 text-sm font-bold text-[#0F172A]"
+              className="flex items-center gap-2 rounded-2xl border border-[#D9E5F7] bg-[#F8FAFF] px-5 py-2.5 text-sm font-bold text-[#0F172A]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+              <span className="h-2 w-2 rounded-full bg-[#0057E7]" />
               {brand}
             </div>
           ))}
@@ -84,7 +84,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                 Job-Oriented Courses in Patna
               </p>
               <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -113,10 +113,10 @@ export default async function HomePage() {
       <LearningJourneySection />
 
       {/* 7. Elite & Master Career Programs */}
-      <section className="py-16 bg-gradient-to-b from-[#FFF3E8]/50 to-[#FFFBF7]">
+      <section className="py-16 bg-gradient-to-b from-[#EAF2FF]/50 to-[#F8FAFF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#7C3AED]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#1D4ED8]">
               Flagship Career Tracks
             </p>
             <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -140,7 +140,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#14B8A6]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
                 Verified Portfolios
               </p>
               <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -163,7 +163,7 @@ export default async function HomePage() {
       </section>
 
       {/* 9. Placement Ticket Slider (Boarding-Pass Cards) */}
-      <section className="py-16 bg-white border-y border-[#F1E4D6]">
+      <section className="py-16 bg-white border-y border-[#D9E5F7]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -194,7 +194,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                 Practitioner Mentors
               </p>
               <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -221,7 +221,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F97316]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                 <Wrench className="h-3.5 w-3.5" /> 30+ Martech &amp; AI Tools
               </p>
               <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
@@ -237,9 +237,9 @@ export default async function HomePage() {
             {TOOLS_STACK.map((tool) => (
               <div
                 key={tool.name}
-                className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-[#F97316] transition-colors"
+                className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-[#0057E7] transition-colors"
               >
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#0057E7]">
                   {tool.category}
                 </p>
                 <p className="mt-1 text-sm font-bold text-white">{tool.name}</p>
@@ -254,7 +254,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#F97316] border border-[#F1E4D6]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#0057E7] border border-[#D9E5F7]">
                 <Sparkles className="h-3.5 w-3.5" /> Free Career Counselling in Patna
               </span>
               <h2 className="text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
@@ -262,13 +262,13 @@ export default async function HomePage() {
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
                 Not sure whether to choose SEO, Performance Marketing, or the 6-Month
-                Elite Career Program? Speak 1-on-1 with our Boring Road academic mentor
+                Elite Career Program? Speak 1-on-1 with our Chitragupta Nagar academic mentor
                 and attend a live session free.
               </p>
               <ul className="space-y-2.5 text-sm font-semibold text-[#0F172A]">
                 {[
                   "Personal skill & salary roadmap session",
-                  "Tour our Boring Road live ads lab & LMS",
+                  "Tour our Chitragupta Nagar live ads lab & LMS",
                   "Check scholarship & 0% EMI eligibility",
                 ].map((pt) => (
                   <li key={pt} className="flex items-center gap-2.5">
@@ -279,7 +279,7 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-[32px] border border-[#F1E4D6] bg-white p-6 sm:p-8 elevated-shadow">
+              <div className="rounded-[32px] border border-[#D9E5F7] bg-white p-6 sm:p-8 elevated-shadow">
                 <h3 className="text-xl font-extrabold text-[#0F172A] mb-4">
                   Reserve Your Free Demo Seat
                 </h3>
@@ -298,7 +298,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0057E7]">
                 Learn &amp; Stay Ahead
               </p>
               <h2 className="mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">

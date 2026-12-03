@@ -24,7 +24,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="w-full max-w-md rounded-[32px] border border-[#F1E4D6] bg-white p-8 soft-shadow">
+    <div className="w-full max-w-md rounded-[32px] border border-[#D9E5F7] bg-white p-8 soft-shadow">
       <h2 className="text-2xl font-extrabold text-[#0F172A]">Create Student Account</h2>
       <p className="mt-1 text-sm text-[#475569]">
         Join DDIS Academy Patna and access free preview lessons &amp; resources.
@@ -68,7 +68,7 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-center text-xs text-[#475569]">
         Already enrolled?{" "}
-        <Link href="/login" className="font-bold text-[#F97316]">
+        <Link href="/login" className="font-bold text-[#0057E7]">
           Sign In
         </Link>
       </p>

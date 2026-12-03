@@ -14,10 +14,10 @@ export default function InstructorDashboardPage() {
         ].map((kpi) => {
           const Icon = kpi.icon;
           return (
-            <div key={kpi.label} className="rounded-3xl border border-[#F1E4D6] bg-white p-5 soft-shadow">
+            <div key={kpi.label} className="rounded-3xl border border-[#D9E5F7] bg-white p-5 soft-shadow">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase text-[#64748B]">{kpi.label}</span>
-                <Icon className="h-5 w-5 text-[#F97316]" />
+                <Icon className="h-5 w-5 text-[#0057E7]" />
               </div>
               <p className="font-stat mt-2 text-2xl font-extrabold text-[#0F172A]">{kpi.val}</p>
             </div>
@@ -26,7 +26,7 @@ export default function InstructorDashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow space-y-4">
+        <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow space-y-4">
           <h2 className="text-lg font-extrabold text-[#0F172A]">Quick Actions</h2>
           <div className="flex flex-wrap gap-3">
             <Link href="/instructor/attendance"><Button size="sm">Mark Batch Attendance</Button></Link>
@@ -35,7 +35,7 @@ export default function InstructorDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[28px] border border-[#F1E4D6] bg-white p-6 soft-shadow">
+        <div className="rounded-[28px] border border-[#D9E5F7] bg-white p-6 soft-shadow">
           <h2 className="text-lg font-extrabold text-[#0F172A]">Cohort Health</h2>
           <p className="mt-2 text-sm text-[#475569]">
             Batch <strong>DDIS-PAT-26A</strong> has 92% average attendance and 88% assignment completion.

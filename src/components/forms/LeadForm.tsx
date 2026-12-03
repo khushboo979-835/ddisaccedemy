@@ -75,7 +75,7 @@ export function LeadForm({
           <button
             type="button"
             onClick={() => setResult(null)}
-            className="rounded-2xl border border-[#F1E4D6] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] cursor-pointer"
+            className="rounded-2xl border border-[#D9E5F7] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] cursor-pointer"
           >
             Submit Another
           </button>
@@ -157,7 +157,7 @@ export function LeadForm({
             Preferred Demo Slot
           </label>
           <Select value={preferredSlot} onChange={(e) => setPreferredSlot(e.target.value)}>
-            <option>Tomorrow • 11:00 AM (Boring Road Campus)</option>
+            <option>Tomorrow • 11:00 AM (Chitragupta Nagar Campus)</option>
             <option>Tomorrow • 4:00 PM (Live Zoom Hybrid)</option>
             <option>This Saturday • 11:00 AM (Weekend Workshop)</option>
             <option>Evening • 6:30 PM (Working Professionals)</option>

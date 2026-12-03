@@ -25,7 +25,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               ) : (
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1 hover:text-[#F97316] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#0057E7] transition-colors"
                 >
                   {idx === 0 && <Home className="h-3.5 w-3.5" />}
                   {item.name}
