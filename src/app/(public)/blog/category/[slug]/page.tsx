@@ -1,7 +1,15 @@
+import { notFound } from "next/navigation";
 import { getBlogPosts } from "@/lib/data-service";
 import { createMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { MagazineBlogCard } from "@/components/cards/MagazineBlogCard";
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return Array.from(new Set(posts.map((p) => p.categorySlug))).map((slug) => ({
+    slug,
+  }));
+}
 
 export async function generateMetadata({
   params,
@@ -9,10 +17,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const label = slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  const all = await getBlogPosts();
+  const match = all.find((p) => p.categorySlug === slug);
+  if (!match) {
+    return createMetadata({
+      title: "Blog Category Not Found | DDIS Academy",
+      description: "Read Digital Marketing and AI guides from DDIS Academy Patna.",
+      path: `/blog/category/${slug}`,
+      noIndex: true,
+    });
+  }
   return createMetadata({
-    title: `${label} Articles | DDIS Academy Blog`,
-    description: `Read ${label} guides and career insights from DDIS Academy Patna.`,
+    title: `${match.category} Articles | DDIS Academy Blog`,
+    description: `Read ${match.category} guides and career insights from DDIS Academy Patna.`,
     path: `/blog/category/${slug}`,
   });
 }
@@ -25,7 +42,9 @@ export default async function BlogCategoryPage({
   const { slug } = await params;
   const all = await getBlogPosts();
   const filtered = all.filter((p) => p.categorySlug === slug);
-  const title = filtered[0]?.category || slug.replace(/-/g, " ").toUpperCase();
+  if (filtered.length === 0) notFound();
+
+  const title = filtered[0].category;
 
   return (
     <div className="bg-[#F8FAFF] py-10">
@@ -40,7 +59,7 @@ export default async function BlogCategoryPage({
           {title} Guides
         </h1>
         <div className="grid gap-8 lg:grid-cols-2">
-          {(filtered.length > 0 ? filtered : all).map((post) => (
+          {filtered.map((post) => (
             <MagazineBlogCard key={post.id} post={post} />
           ))}
         </div>

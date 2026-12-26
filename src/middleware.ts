@@ -7,6 +7,18 @@ const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
+
+  // Redirect malformed /&, /%26, or trailing control paths to clean homepage
+  if (
+    pathname === "/&" ||
+    pathname === "/%26" ||
+    pathname.startsWith("/&") ||
+    pathname.startsWith("/%26")
+  ) {
+    const cleanUrl = new URL("/", req.url);
+    return NextResponse.redirect(cleanUrl, 301);
+  }
+
   const user = req.auth?.user as { role?: UserRole } | undefined;
   const role = user?.role;
 
@@ -47,5 +59,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/student/:path*", "/instructor/:path*", "/admin/:path*"],
+  matcher: ["/student/:path*", "/instructor/:path*", "/admin/:path*", "/&", "/%26"],
 };

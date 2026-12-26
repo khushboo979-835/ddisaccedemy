@@ -11,6 +11,7 @@ import {
   getTestimonials,
 } from "@/lib/data-service";
 import { HIRING_PARTNERS, TOOLS_STACK } from "@/data/academy-data";
+import { siteConfig } from "@/lib/site-config";
 import { createMetadata } from "@/lib/seo";
 import { HomeHeroClient } from "@/components/sections/HomeHeroClient";
 import { Marquee } from "@/components/animations/Marquee";
@@ -36,6 +37,7 @@ export const metadata = createMetadata({
   description:
     "Top AI & Digital Marketing institute in Patna. Master SEO, Google Ads, Meta Ads & AI automation with live budgets, internship & 100% placement support.",
   path: "/",
+  ogImage: `${siteConfig.url}/api/og`,
 });
 
 export default async function HomePage() {

@@ -17,6 +17,7 @@ export async function generateMetadata({
     title: `Verify Certificate ${id} | DDIS Academy Patna`,
     description: `Public QR credential verification for DDIS Academy certificate ${id}.`,
     path: `/verify/${id}`,
+    noIndex: true,
   });
 }
 

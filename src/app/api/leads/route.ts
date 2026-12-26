@@ -20,7 +20,16 @@ export async function POST(req: NextRequest) {
     resetAt: entry && entry.resetAt > now ? entry.resetAt : now + 60_000,
   });
 
-  const body = await req.json();
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "Invalid JSON payload." },
+      { status: 400 }
+    );
+  }
+
   const result = await submitLeadAction(body);
   return NextResponse.json(result, { status: result.success ? 200 : 400 });
 }

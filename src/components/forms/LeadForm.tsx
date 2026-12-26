@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { submitLeadAction } from "@/actions/lead-actions";
 import { getWhatsAppUrl } from "@/lib/site-config";
@@ -27,33 +27,50 @@ export function LeadForm({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [course, setCourse] = useState(defaultCourse);
-  const [preferredSlot, setPreferredSlot] = useState("Tomorrow • 11:00 AM (Patna)");
+  const [preferredSlot, setPreferredSlot] = useState(
+    "Tomorrow • 11:00 AM (Chitragupta Nagar Campus)"
+  );
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prog = new URLSearchParams(window.location.search).get("program");
+    if (prog === "elite") setCourse("Elite Career Program (6 Months)");
+    if (prog === "master") setCourse("Master AI Leadership Track (9 Months)");
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setResult(null);
 
-    const res = await submitLeadAction({
-      name,
-      phone,
-      email,
-      course,
-      source,
-      preferredSlot: showSlotPicker ? preferredSlot : undefined,
-      honeypot,
-    });
+    try {
+      const res = await submitLeadAction({
+        name,
+        phone,
+        email,
+        course,
+        source,
+        preferredSlot: showSlotPicker ? preferredSlot : undefined,
+        honeypot,
+      });
 
-    setLoading(false);
-    setResult(res);
+      setResult(res);
 
-    if (res.success) {
-      setName("");
-      setPhone("");
-      setEmail("");
+      if (res.success) {
+        setName("");
+        setPhone("");
+        setEmail("");
+      }
+    } catch {
+      setResult({
+        success: false,
+        message: "Network error submitting form. Please call +91 75440 65425 or try again.",
+      });
+    } finally {
+      setLoading(false);
     }
   };
 

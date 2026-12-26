@@ -23,12 +23,18 @@ export function createMetadata({
 }: SeoOptions): Metadata {
   const cleanTitle = truncate(title, 60);
   const cleanDesc = truncate(description, 155);
-  const url = `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
-  const ogImg =
-    ogImage ||
-    `${siteConfig.url}/api/og?title=${encodeURIComponent(cleanTitle)}`;
+  const cleanPath =
+    path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
+  const url =
+    cleanPath === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${cleanPath}`;
+  const defaultOg =
+    cleanPath === "/"
+      ? `${siteConfig.url}/api/og`
+      : `${siteConfig.url}/api/og?title=${encodeURIComponent(cleanTitle)}`;
+  const ogImg = ogImage || defaultOg;
 
   return {
+    metadataBase: new URL(siteConfig.url),
     title: cleanTitle,
     description: cleanDesc,
     keywords: [
@@ -69,7 +75,17 @@ export function createMetadata({
     },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
     other: {
       "geo.region": siteConfig.stateCode,
       "geo.placename": siteConfig.city,

@@ -1,10 +1,32 @@
+const OFFICIAL_SITE_URL = "https://ddisacademy.com";
+
+function resolveSiteUrl(): string {
+  const envUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
+  if (!envUrl) return OFFICIAL_SITE_URL;
+
+  const isLocalOrVercel =
+    envUrl.includes("vercel.app") ||
+    envUrl.includes("localhost") ||
+    envUrl.includes("127.0.0.1");
+
+  // Always enforce the official domain for SEO canonicals, sitemaps, and OG URLs
+  // so preview/Vercel or local .env URLs never leak into search engines.
+  if (isLocalOrVercel) {
+    return OFFICIAL_SITE_URL;
+  }
+
+  return envUrl.startsWith("http://") || envUrl.startsWith("https://")
+    ? envUrl
+    : `https://${envUrl}`;
+}
+
 export const siteConfig = {
   name: "DDIS Academy",
   legalName: "Digital Developer Infinite Solution Academy (DDIS Academy)",
   tagline: "Learn • Develop • Grow — Best AI & Digital Marketing Institute in Patna",
   description:
     "Join DDIS Academy (Digital Developer Infinite Solution Academy) in Patna for AI-powered Digital Marketing, Web Development, Graphic Designing, Video Editing & Content Creation with live projects, internship & placement support.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ddisacademy.com",
+  url: resolveSiteUrl(),
   logo: "/images/ddis-logo.jpg",
   city: "Patna",
   state: "Bihar",
@@ -35,7 +57,9 @@ export const siteConfig = {
   gmb: {
     rating: "4.9",
     reviewCount: "480",
-    reviewUrl: "https://g.page/r/ddis-academy-patna/review",
+    reviewUrl:
+      process.env.NEXT_PUBLIC_GMB_REVIEW_URL ||
+      "https://maps.google.com/?q=Sudha+Milk+Parlor+Mahatma+Gandhi+Nagar+Chitragupta+Nagar+Patna+Bihar+800026",
     profileUrl:
       "https://maps.google.com/?q=Sudha+Milk+Parlor+Mahatma+Gandhi+Nagar+Chitragupta+Nagar+Patna+Bihar+800026",
     mapEmbedUrl:

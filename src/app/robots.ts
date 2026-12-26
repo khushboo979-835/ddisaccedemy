@@ -7,9 +7,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/student/", "/instructor/", "/admin/", "/api/"],
+        disallow: [
+          "/student/",
+          "/instructor/",
+          "/admin/",
+          "/api/",
+          "/enroll/",
+          "/thank-you",
+        ],
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
+    host: siteConfig.url,
   };
 }

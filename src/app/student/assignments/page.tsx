@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, FileCheck2, Send } from "lucide-react";
+import { CheckCircle2, FileCheck2, Loader2, Send } from "lucide-react";
+import { submitAssignmentAction } from "@/actions/lms-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,10 +37,26 @@ const INITIAL: AssignmentItem[] = [
 export default function StudentAssignmentsPage() {
   const [items, setItems] = useState(INITIAL);
   const [links, setLinks] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submittingId, setSubmittingId] = useState<string | null>(null);
 
-  const submitWork = (id: string) => {
-    const url = links[id];
-    if (!url) return;
+  const submitWork = async (id: string) => {
+    const url = (links[id] || "").trim();
+    if (!url) {
+      setErrors((p) => ({ ...p, [id]: "Please paste your assignment URL first." }));
+      return;
+    }
+    setSubmittingId(id);
+    setErrors((p) => ({ ...p, [id]: "" }));
+
+    const res = await submitAssignmentAction({ assignmentId: id, submissionUrl: url });
+    setSubmittingId(null);
+
+    if (!res.success) {
+      setErrors((p) => ({ ...p, [id]: res.message }));
+      return;
+    }
+
     setItems((prev) =>
       prev.map((a) =>
         a.id === id ? { ...a, status: "SUBMITTED", submittedLink: url } : a
@@ -78,16 +95,26 @@ export default function StudentAssignmentsPage() {
             )}
 
             {a.status === "DUE" && (
-              <div className="mt-4 flex flex-col sm:flex-row gap-2">
-                <Input
-                  type="url"
-                  placeholder="Paste Google Drive / Loom / Notion URL..."
-                  value={links[a.id] || ""}
-                  onChange={(e) => setLinks((p) => ({ ...p, [a.id]: e.target.value }))}
-                />
-                <Button onClick={() => submitWork(a.id)}>
-                  <Send className="h-4 w-4" /> Submit
-                </Button>
+              <div className="mt-4 space-y-2">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Input
+                    type="url"
+                    placeholder="Paste Google Drive / Loom / Notion URL..."
+                    value={links[a.id] || ""}
+                    onChange={(e) => setLinks((p) => ({ ...p, [a.id]: e.target.value }))}
+                  />
+                  <Button disabled={submittingId === a.id} onClick={() => submitWork(a.id)}>
+                    {submittingId === a.id ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )}
+                    Submit
+                  </Button>
+                </div>
+                {errors[a.id] && (
+                  <p className="text-xs font-semibold text-red-600">{errors[a.id]}</p>
+                )}
               </div>
             )}
 

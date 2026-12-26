@@ -1,9 +1,17 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getCourses } from "@/lib/data-service";
 import { createMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FoldedCourseCard } from "@/components/cards/FoldedCourseCard";
 import { CtaBandSection } from "@/components/sections/CtaBandSection";
+
+export async function generateStaticParams() {
+  const courses = await getCourses();
+  return Array.from(new Set(courses.map((c) => c.categorySlug))).map((slug) => ({
+    slug,
+  }));
+}
 
 export async function generateMetadata({
   params,
@@ -11,10 +19,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const label = slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  const courses = await getCourses();
+  const match = courses.find((c) => c.categorySlug === slug);
+  if (!match) {
+    return createMetadata({
+      title: "Category Not Found | DDIS Academy",
+      description: "Explore AI and Digital Marketing courses in Patna.",
+      path: `/courses/category/${slug}`,
+      noIndex: true,
+    });
+  }
   return createMetadata({
-    title: `${label} Courses in Patna | DDIS Academy`,
-    description: `Explore job-oriented ${label} courses in Patna with live client campaigns, AI tools, and placement support at DDIS Academy.`,
+    title: `${match.category} Courses in Patna | DDIS Academy`,
+    description: `Explore job-oriented ${match.category} courses in Patna with live client campaigns, AI tools, and placement support at DDIS Academy.`,
     path: `/courses/category/${slug}`,
   });
 }
@@ -27,9 +44,9 @@ export default async function CourseCategoryPage({
   const { slug } = await params;
   const courses = await getCourses();
   const filtered = courses.filter((c) => c.categorySlug === slug);
-  const categoryName =
-    filtered[0]?.category ||
-    slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  if (filtered.length === 0) notFound();
+
+  const categoryName = filtered[0].category;
 
   return (
     <div className="bg-[#F8FAFF] py-10">
@@ -61,14 +78,14 @@ export default async function CourseCategoryPage({
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {(filtered.length > 0 ? filtered : courses.slice(0, 3)).map((course) => (
+          {filtered.map((course) => (
             <FoldedCourseCard key={course.id} course={course} />
           ))}
         </div>
 
         <div className="mt-8">
           <Link href="/courses" className="text-sm font-bold text-[#0057E7] hover:underline">
-            &larr; Browse All 12 Courses
+            &larr; Browse All {courses.length} Courses
           </Link>
         </div>
       </div>

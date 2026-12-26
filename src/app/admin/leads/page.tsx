@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { updateLeadStatusAction } from "@/actions/admin-actions";
 import { getWhatsAppUrl } from "@/lib/site-config";
+import type { LeadStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Select } from "@/components/ui/select";
 
@@ -18,8 +20,13 @@ const INITIAL_LEADS = [
 export default function AdminLeadsPage() {
   const [leads, setLeads] = useState(INITIAL_LEADS);
 
-  const moveStage = (id: string, next: string) => {
+  const moveStage = async (id: string, next: LeadStatus) => {
     setLeads((p) => p.map((l) => (l.id === id ? { ...l, stage: next } : l)));
+    try {
+      await updateLeadStatusAction(id, next);
+    } catch {
+      // Keep UI responsive in demo mode
+    }
   };
 
   return (
@@ -46,7 +53,7 @@ export default function AdminLeadsPage() {
                     <p className="font-stat text-xs font-semibold text-[#0F172A]">{lead.phone}</p>
                     <Select
                       value={lead.stage}
-                      onChange={(e) => moveStage(lead.id, e.target.value)}
+                      onChange={(e) => moveStage(lead.id, e.target.value as LeadStatus)}
                       className="h-8 text-[11px]"
                     >
                       {STAGES.map((s) => (

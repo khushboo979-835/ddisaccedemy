@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, Sparkles } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "LMS Portal Sign In | DDIS Academy",
+  robots: { index: false, follow: false },
+};
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (

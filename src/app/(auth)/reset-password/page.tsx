@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
   return (
@@ -28,7 +29,16 @@ export default function ResetPasswordPage() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (password === confirm && password.length >= 8) setDone(true);
+            setError("");
+            if (password.length < 8) {
+              setError("Password must be at least 8 characters.");
+              return;
+            }
+            if (password !== confirm) {
+              setError("Passwords do not match.");
+              return;
+            }
+            setDone(true);
           }}
           className="mt-6 space-y-4"
         >
@@ -48,6 +58,7 @@ export default function ResetPasswordPage() {
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
           />
+          {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
           <Button type="submit" className="w-full" size="lg">
             Update Password
           </Button>

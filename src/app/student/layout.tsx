@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { PortalShell, type PortalNavItem } from "@/components/lms/PortalShell";
+
+export const metadata: Metadata = {
+  title: "Student Learning Portal | DDIS Academy",
+  robots: { index: false, follow: false },
+};
 
 const STUDENT_NAV: PortalNavItem[] = [
   { label: "Dashboard", href: "/student/dashboard" },

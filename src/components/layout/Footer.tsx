@@ -229,9 +229,9 @@ export function Footer() {
             <Link href="/refund-policy" className="hover:text-white">
               Refund Policy
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-white">
+            <a href="/sitemap.xml" className="hover:text-white">
               Sitemap
-            </Link>
+            </a>
           </div>
         </div>
       </div>
