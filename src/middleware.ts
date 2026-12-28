@@ -12,12 +12,17 @@ function getRequestHost(req: NextRequest): string {
   return rawHost.split(",")[0].trim().split(":")[0].toLowerCase();
 }
 
+const isStudentPath = (p: string) => p === "/student" || p.startsWith("/student/");
+const isInstructorPath = (p: string) =>
+  p === "/instructor" || p.startsWith("/instructor/");
+const isAdminPath = (p: string) => p === "/admin" || p.startsWith("/admin/");
+
 const protectedAuthMiddleware = auth((req) => {
   const { pathname } = req.nextUrl;
   const user = req.auth?.user as { role?: UserRole } | undefined;
   const role = user?.role;
 
-  if (pathname.startsWith("/student")) {
+  if (isStudentPath(pathname)) {
     if (!user) {
       return NextResponse.redirect(
         new URL(`/login?callbackUrl=${encodeURIComponent(pathname)}`, req.url)
@@ -28,7 +33,7 @@ const protectedAuthMiddleware = auth((req) => {
     }
   }
 
-  if (pathname.startsWith("/instructor")) {
+  if (isInstructorPath(pathname)) {
     if (!user) {
       return NextResponse.redirect(
         new URL(`/login?callbackUrl=${encodeURIComponent(pathname)}`, req.url)
@@ -39,7 +44,7 @@ const protectedAuthMiddleware = auth((req) => {
     }
   }
 
-  if (pathname.startsWith("/admin")) {
+  if (isAdminPath(pathname)) {
     if (!user) {
       return NextResponse.redirect(
         new URL(`/login?callbackUrl=${encodeURIComponent(pathname)}`, req.url)
@@ -93,9 +98,7 @@ export default async function middleware(req: NextRequest) {
   }
 
   const isProtected =
-    pathname.startsWith("/student") ||
-    pathname.startsWith("/instructor") ||
-    pathname.startsWith("/admin");
+    isStudentPath(pathname) || isInstructorPath(pathname) || isAdminPath(pathname);
 
   const response = isProtected
     ? await (protectedAuthMiddleware as unknown as (r: NextRequest) => Promise<NextResponse>)(req)

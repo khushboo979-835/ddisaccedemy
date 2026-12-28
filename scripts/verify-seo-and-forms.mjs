@@ -23,7 +23,26 @@ async function run() {
     homeHtml.includes('name="twitter:image" content="https://www.ddisacademy.com/api/og"'),
     "Homepage twitter:image must use https://www.ddisacademy.com/api/og"
   );
+  assert.ok(
+    homeHtml.toLowerCase().includes('hreflang="en-in"'),
+    "Homepage must emit hreflang=en-IN"
+  );
+  assert.ok(
+    homeHtml.toLowerCase().includes('hreflang="x-default"'),
+    "Homepage must emit hreflang=x-default"
+  );
+  assert.ok(
+    homeHtml.includes("https://youtube.com/@ddisacademy?si=hSoegUHYQl00Lgm9") &&
+      homeHtml.includes("https://www.instagram.com/ddisacademy?avpt=MWR6M3o3c2xpbXZ4Mw=="),
+    "Footer/JSON-LD must include updated YouTube and Instagram URLs"
+  );
   assert.ok(!homeHtml.includes("vercel.app"), "Homepage HTML must not leak vercel.app");
+
+  // 1b. Public /students route must return 200 OK (not blocked by /student middleware)
+  for (const stuRoute of ["/students", "/students/aditya-kumar-patna"]) {
+    const stuRes = await fetch(`${BASE}${stuRoute}`, { redirect: "manual" });
+    assert.equal(stuRes.status, 200, `${stuRoute} must return 200 OK, not redirect`);
+  }
 
   // 2. Sitemap XML check (only https://www.ddisacademy.com URLs, never non-www/vercel/localhost)
   const smRes = await fetch(`${BASE}/sitemap.xml`);

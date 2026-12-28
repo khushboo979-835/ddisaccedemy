@@ -71,10 +71,10 @@ export const siteConfig = {
       "https://www.google.com/maps?q=Mahatma+Gandhi+Nagar,+Chitragupta+Nagar,+Patna,+Bihar+800026&output=embed",
   },
   social: {
-    instagram: "https://instagram.com/ddisacademypatna",
+    instagram: "https://www.instagram.com/ddisacademy?avpt=MWR6M3o3c2xpbXZ4Mw==",
     facebook: "https://facebook.com/ddisacademypatna",
     linkedin: "https://linkedin.com/school/ddis-academy-patna",
-    youtube: "https://youtube.com/@ddisacademypatna",
+    youtube: "https://youtube.com/@ddisacademy?si=hSoegUHYQl00Lgm9",
   },
   tracking: {
     gaId: process.env.NEXT_PUBLIC_GA_ID || "",
