@@ -30,6 +30,9 @@ export default function ThankYouPage() {
           <Link href="/courses">
             <Button variant="outline">Browse Courses</Button>
           </Link>
+          <Link href="/">
+            <Button variant="ghost">Back to Home</Button>
+          </Link>
         </div>
       </div>
     </div>

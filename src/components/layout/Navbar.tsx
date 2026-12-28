@@ -133,7 +133,12 @@ export function Navbar() {
     <header className="sticky top-0 z-40 glass-nav">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link
+          href="/"
+          aria-label="DDIS Academy Home"
+          title="DDIS Academy Home"
+          className="flex items-center gap-2.5"
+        >
           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#0057E7]/25 bg-white shadow-sm">
             <Image
               src={siteConfig.logo}
@@ -156,6 +161,12 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+          <Link
+            href="/"
+            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EAF2FF] hover:text-[#0057E7] transition-colors"
+          >
+            Home
+          </Link>
           {(Object.keys(megaMenus) as Array<keyof typeof megaMenus>).map((key) => (
             <div
               key={key}
@@ -255,6 +266,36 @@ export function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#D9E5F7] bg-[#F8FAFF] px-4 py-5 max-h-[82vh] overflow-y-auto">
           <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-2xl border border-[#D9E5F7] bg-white px-3 py-2.5 text-center text-sm font-bold text-[#0057E7] hover:bg-[#EAF2FF]"
+              >
+                Home
+              </Link>
+              <Link
+                href="/courses"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-2xl border border-[#D9E5F7] bg-white px-3 py-2.5 text-center text-sm font-bold text-[#0F172A] hover:bg-[#EAF2FF]"
+              >
+                All Courses
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-2xl border border-[#D9E5F7] bg-white px-3 py-2.5 text-center text-sm font-bold text-[#0F172A] hover:bg-[#EAF2FF]"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-2xl border border-[#D9E5F7] bg-white px-3 py-2.5 text-center text-sm font-bold text-[#0F172A] hover:bg-[#EAF2FF]"
+              >
+                Contact
+              </Link>
+            </div>
             {(Object.keys(megaMenus) as Array<keyof typeof megaMenus>).map((group) => (
               <div key={group} className="rounded-2xl border border-[#D9E5F7] bg-white p-3.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0057E7]">

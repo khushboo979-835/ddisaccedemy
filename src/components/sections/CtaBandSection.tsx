@@ -18,7 +18,10 @@ export function CtaBandSection() {
               </h2>
               <p className="mt-3 text-sm sm:text-base text-blue-50">
                 Attend a free 60-minute demo class with our lead mentors in Chitragupta Nagar,
-                Patna or online—and get your personalized career roadmap.
+                Patna or online—and get your personalized career roadmap.{" "}
+                <Link href="/" className="font-bold underline underline-offset-4 hover:text-white">
+                  Explore DDIS Academy Homepage &rarr;
+                </Link>
               </p>
             </div>
 

@@ -1,17 +1,22 @@
-const OFFICIAL_SITE_URL = "https://ddisacademy.com";
+const OFFICIAL_SITE_URL = "https://www.ddisacademy.com";
 
 function resolveSiteUrl(): string {
   const envUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
   if (!envUrl) return OFFICIAL_SITE_URL;
 
-  const isLocalOrVercel =
-    envUrl.includes("vercel.app") ||
-    envUrl.includes("localhost") ||
-    envUrl.includes("127.0.0.1");
+  const normalized = envUrl
+    .replace(/^https?:\/\//i, "")
+    .toLowerCase();
 
-  // Always enforce the official domain for SEO canonicals, sitemaps, and OG URLs
-  // so preview/Vercel or local .env URLs never leak into search engines.
-  if (isLocalOrVercel) {
+  const shouldForceOfficial =
+    normalized.includes("vercel.app") ||
+    normalized.includes("localhost") ||
+    normalized.includes("127.0.0.1") ||
+    normalized === "ddisacademy.com";
+
+  // Always enforce https://www.ddisacademy.com (the canonical 200 OK primary host)
+  // so preview/Vercel, localhost, or 308-redirecting apex URLs never leak into SEO tags.
+  if (shouldForceOfficial) {
     return OFFICIAL_SITE_URL;
   }
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { createMetadata } from "@/lib/seo";
 import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
@@ -59,6 +60,11 @@ export default function ContactPage() {
                 >
                   <MessageCircle className="h-4 w-4" /> Chat on WhatsApp Now
                 </a>
+                <div className="pt-2 text-center">
+                  <Link href="/" className="text-xs font-bold text-[#0057E7] hover:underline">
+                    &larr; Explore DDIS Academy Homepage
+                  </Link>
+                </div>
               </div>
             </div>
 

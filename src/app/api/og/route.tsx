@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <span>Live Projects • Internship • 100% Placement Support</span>
-          <span style={{ color: "#0057E7", fontWeight: 800 }}>ddisacademy.com</span>
+          <span style={{ color: "#0057E7", fontWeight: 800 }}>www.ddisacademy.com</span>
         </div>
       </div>
     ),

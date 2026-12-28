@@ -3,33 +3,40 @@ import assert from "node:assert/strict";
 const BASE = "http://127.0.0.1:3000";
 
 async function run() {
-  // 1. Homepage HTML meta check
+  // 1. Homepage HTML meta check (official www domain)
   const homeRes = await fetch(`${BASE}/`);
   assert.equal(homeRes.status, 200, "GET / should return 200");
   const homeHtml = await homeRes.text();
   assert.ok(
-    homeHtml.includes('rel="canonical" href="https://ddisacademy.com"'),
-    "Homepage canonical must be https://ddisacademy.com"
+    homeHtml.includes('rel="canonical" href="https://www.ddisacademy.com"'),
+    "Homepage canonical must use https://www.ddisacademy.com"
   );
   assert.ok(
-    homeHtml.includes('property="og:url" content="https://ddisacademy.com"'),
-    "Homepage og:url must be https://ddisacademy.com"
+    homeHtml.includes('property="og:url" content="https://www.ddisacademy.com"'),
+    "Homepage og:url must use https://www.ddisacademy.com"
   );
   assert.ok(
-    homeHtml.includes('property="og:image" content="https://ddisacademy.com/api/og"'),
-    "Homepage og:image must be https://ddisacademy.com/api/og"
+    homeHtml.includes('property="og:image" content="https://www.ddisacademy.com/api/og"'),
+    "Homepage og:image must use https://www.ddisacademy.com/api/og"
   );
   assert.ok(
-    homeHtml.includes('name="twitter:image" content="https://ddisacademy.com/api/og"'),
-    "Homepage twitter:image must be https://ddisacademy.com/api/og"
+    homeHtml.includes('name="twitter:image" content="https://www.ddisacademy.com/api/og"'),
+    "Homepage twitter:image must use https://www.ddisacademy.com/api/og"
   );
   assert.ok(!homeHtml.includes("vercel.app"), "Homepage HTML must not leak vercel.app");
 
-  // 2. Sitemap XML check
+  // 2. Sitemap XML check (only https://www.ddisacademy.com URLs, never non-www/vercel/localhost)
   const smRes = await fetch(`${BASE}/sitemap.xml`);
   assert.equal(smRes.status, 200, "GET /sitemap.xml should return 200");
   const smXml = await smRes.text();
-  assert.ok(smXml.includes("<loc>https://ddisacademy.com</loc>"), "Sitemap must include official homepage");
+  assert.ok(
+    smXml.includes("<loc>https://www.ddisacademy.com</loc>"),
+    "Sitemap must include official https://www.ddisacademy.com homepage"
+  );
+  assert.ok(
+    !smXml.includes("https://ddisacademy.com"),
+    "Sitemap must NOT contain non-www https://ddisacademy.com URLs"
+  );
   assert.ok(!smXml.includes("vercel.app"), "Sitemap must NOT contain vercel.app URLs");
   assert.ok(!smXml.includes("localhost"), "Sitemap must NOT contain localhost URLs");
 
@@ -38,11 +45,52 @@ async function run() {
   assert.equal(robRes.status, 200, "GET /robots.txt should return 200");
   const robTxt = await robRes.text();
   assert.ok(
-    robTxt.includes("Sitemap: https://ddisacademy.com/sitemap.xml"),
-    "robots.txt must point to official sitemap"
+    robTxt.includes("Sitemap: https://www.ddisacademy.com/sitemap.xml"),
+    "robots.txt must point to official www sitemap"
   );
 
-  // 4. Malformed /& and /%26 redirect check
+  // 4. Internal homepage links check across Header Nav, Footer, and Important Pages
+  for (const route of [
+    "/courses",
+    "/about",
+    "/placements",
+    "/contact",
+    "/digital-marketing-course-in-patna",
+  ]) {
+    const html = await (await fetch(`${BASE}${route}`)).text();
+    const homeAnchors = html.match(/<a[^>]+href="\/"[^>]*>/g) || [];
+    assert.ok(
+      homeAnchors.length >= 4,
+      `${route} should have >=4 clickable href="/" links (Header Logo + Nav Home + Breadcrumb Home + Footer + Page CTA), found ${homeAnchors.length}`
+    );
+    assert.ok(
+      html.includes('rel="canonical" href="https://www.ddisacademy.com' + route + '"'),
+      `${route} canonical must use https://www.ddisacademy.com${route}`
+    );
+  }
+
+  // 5. Vercel subdomain & apex non-www redirect + preview noindex checks
+  const vercelRes = await fetch(`${BASE}/`, {
+    headers: { "x-forwarded-host": "ddisaccedemy.vercel.app" },
+    redirect: "manual",
+  });
+  assert.equal(vercelRes.status, 308, "ddisaccedemy.vercel.app should 308 redirect");
+  assert.equal(
+    vercelRes.headers.get("location"),
+    "https://www.ddisacademy.com/",
+    "ddisaccedemy.vercel.app must redirect to https://www.ddisacademy.com/"
+  );
+
+  const previewRes = await fetch(`${BASE}/`, {
+    headers: { "x-forwarded-host": "ddisaccedemy-git-main-test.vercel.app" },
+    redirect: "manual",
+  });
+  assert.ok(
+    (previewRes.headers.get("x-robots-tag") || "").includes("noindex"),
+    "Preview *.vercel.app hosts must include X-Robots-Tag: noindex"
+  );
+
+  // 6. Malformed /& and /%26 redirect check
   const ampRes = await fetch(`${BASE}/&`, { redirect: "manual" });
   assert.ok(
     [301, 308].includes(ampRes.status),
@@ -54,7 +102,7 @@ async function run() {
     `GET /%26 should permanently redirect (got ${encAmpRes.status})`
   );
 
-  // 5. Auth & utility noindex check
+  // 7. Auth & utility noindex check
   const loginHtml = await (await fetch(`${BASE}/login`)).text();
   assert.ok(
     loginHtml.toLowerCase().includes("noindex"),
@@ -66,7 +114,7 @@ async function run() {
     "/thank-you must emit noindex robots meta"
   );
 
-  // 6. OG image endpoint check
+  // 8. OG image endpoint check
   const ogRes = await fetch(`${BASE}/api/og`);
   assert.equal(ogRes.status, 200, "GET /api/og should return 200");
   assert.ok(
@@ -74,7 +122,7 @@ async function run() {
     "/api/og should return image/png"
   );
 
-  // 7. Lead form API check (formatted +91 phone & invalid phone)
+  // 9. Lead form API check (formatted +91 phone & invalid phone)
   const goodLead = await fetch(`${BASE}/api/leads`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -95,7 +143,7 @@ async function run() {
   });
   assert.equal(badLead.status, 400, "Invalid lead payload should return 400");
 
-  console.log("ALL 7 LIVE SEO, REDIRECT, ROBOTS, OG & FORM CHECKS PASSED!");
+  console.log("ALL 9 LIVE WWW CANONICAL, INLINK, SITEMAP, REDIRECT & FORM CHECKS PASSED!");
 }
 
 run().catch((err) => {

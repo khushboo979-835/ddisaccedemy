@@ -101,9 +101,14 @@ export default async function PlacementsPage() {
                 </p>
               </div>
             </div>
-            <Link href="/book-demo">
-              <Button>Join Next Cohort</Button>
-            </Link>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link href="/book-demo">
+                <Button>Join Next Cohort</Button>
+              </Link>
+              <Link href="/">
+                <Button variant="outline">Academy Home</Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

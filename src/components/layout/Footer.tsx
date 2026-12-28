@@ -20,7 +20,12 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand + NAP */}
           <div>
-            <Link href="/" className="flex items-center gap-3">
+            <Link
+              href="/"
+              aria-label="DDIS Academy Home"
+              title="DDIS Academy Home"
+              className="flex items-center gap-3"
+            >
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#0057E7] bg-white shadow">
                 <Image
                   src={siteConfig.logo}
@@ -119,6 +124,7 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
+                { label: "Home — DDIS Academy", href: "/" },
                 { label: "About DDIS Academy", href: "/about" },
                 { label: "All Courses", href: "/courses" },
                 { label: "Elite Career Program", href: "/programs/elite" },

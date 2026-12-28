@@ -201,6 +201,11 @@ export default async function LocalSeoLandingPage({
                   Explore Other Patna Tracks
                 </p>
                 <ul className="mt-2 space-y-1.5 text-xs font-semibold text-[#0F172A]">
+                  <li>
+                    <Link href="/" className="text-[#0057E7] hover:underline">
+                      &larr; DDIS Academy Homepage (All Courses &amp; Placements)
+                    </Link>
+                  </li>
                   {otherPages.map((op) => (
                     <li key={op.slug}>
                       <Link href={`/${op.slug}`} className="hover:text-[#0057E7]">
