@@ -74,6 +74,17 @@ export function createMetadata({
       description: cleanDesc,
       images: [ogImg],
     },
+    icons: {
+      icon: [
+        { url: "/ddis-icon-32.png?v=2", sizes: "32x32", type: "image/png" },
+        { url: "/ddis-icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+        { url: "/favicon.ico?v=2", type: "image/x-icon" },
+      ],
+      shortcut: "/ddis-icon-32.png?v=2",
+      apple: [
+        { url: "/ddis-apple-icon.png?v=2", sizes: "180x180", type: "image/png" },
+      ],
+    },
     robots: noIndex
       ? { index: false, follow: false }
       : {

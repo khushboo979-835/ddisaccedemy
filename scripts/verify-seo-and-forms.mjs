@@ -48,17 +48,17 @@ async function run() {
     "<head> must include Google Tag Manager GTM-TTHGZ9TQ and GA4 G-D2GQ5X88PE snippets"
   );
   assert.ok(
-    headHtml.includes('rel="icon"') && headHtml.includes("icon.png"),
-    "<head> must include DDIS Academy icon links"
+    headHtml.includes('rel="icon"') && headHtml.includes("ddis-icon-32.png?v=2"),
+    "<head> must prioritize cache-busted DDIS Academy icon links"
   );
   const favRes = await fetch(`${BASE}/favicon.ico`);
   assert.equal(favRes.status, 200, "GET /favicon.ico should return 200");
   const favBuf = await favRes.arrayBuffer();
   assert.notEqual(favBuf.byteLength, 25931, "favicon.ico must not be the default Next.js starter icon");
-  const iconPngRes = await fetch(`${BASE}/icon.png`);
-  assert.equal(iconPngRes.status, 200, "GET /icon.png should return 200");
-  const appleIconRes = await fetch(`${BASE}/apple-icon.png`);
-  assert.equal(appleIconRes.status, 200, "GET /apple-icon.png should return 200");
+  const iconPngRes = await fetch(`${BASE}/ddis-icon-32.png?v=2`);
+  assert.equal(iconPngRes.status, 200, "GET /ddis-icon-32.png?v=2 should return 200");
+  const appleIconRes = await fetch(`${BASE}/ddis-apple-icon.png?v=2`);
+  assert.equal(appleIconRes.status, 200, "GET /ddis-apple-icon.png?v=2 should return 200");
   assert.ok(!homeHtml.includes("vercel.app"), "Homepage HTML must not leak vercel.app");
 
   // 1a. /llms.txt check
