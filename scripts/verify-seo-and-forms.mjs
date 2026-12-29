@@ -87,8 +87,10 @@ async function run() {
   assert.equal(robRes.status, 200, "GET /robots.txt should return 200");
   const robTxt = await robRes.text();
   assert.ok(
-    robTxt.includes("Sitemap: https://www.ddisacademy.com/sitemap.xml"),
-    "robots.txt must point to official www sitemap"
+    robTxt.includes("Sitemap: https://www.ddisacademy.com/sitemap.xml") &&
+      robTxt.includes("Allow: /llms.txt") &&
+      robTxt.includes("Allow: /api/og"),
+    "robots.txt must point to official www sitemap and allow /llms.txt + /api/og"
   );
 
   // 4. Internal homepage links check across Header Nav, Footer, and Important Pages

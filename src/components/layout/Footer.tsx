@@ -238,6 +238,9 @@ export function Footer() {
             <a href="/sitemap.xml" className="hover:text-white">
               Sitemap
             </a>
+            <a href="/llms.txt" className="hover:text-white">
+              LLMs.txt
+            </a>
           </div>
         </div>
       </div>
