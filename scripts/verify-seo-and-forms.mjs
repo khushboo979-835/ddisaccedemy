@@ -42,8 +42,10 @@ async function run() {
   );
   assert.ok(
     headHtml.includes("https://www.googletagmanager.com/gtm.js?id=GTM-TTHGZ9TQ") &&
-      headHtml.includes("gtag('js', new Date())"),
-    "<head> must include Google Tag Manager GTM-TTHGZ9TQ snippet"
+      headHtml.includes("https://www.googletagmanager.com/gtag/js?id=G-D2GQ5X88PE") &&
+      headHtml.includes("gtag('js', new Date())") &&
+      headHtml.includes("gtag('config', 'G-D2GQ5X88PE')"),
+    "<head> must include Google Tag Manager GTM-TTHGZ9TQ and GA4 G-D2GQ5X88PE snippets"
   );
   assert.ok(!homeHtml.includes("vercel.app"), "Homepage HTML must not leak vercel.app");
 

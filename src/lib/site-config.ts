@@ -77,7 +77,7 @@ export const siteConfig = {
     youtube: "https://youtube.com/@ddisacademy?si=hSoegUHYQl00Lgm9",
   },
   tracking: {
-    gaId: process.env.NEXT_PUBLIC_GA_ID || "",
+    gaId: process.env.NEXT_PUBLIC_GA_ID || "G-D2GQ5X88PE",
     gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-TTHGZ9TQ",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   },

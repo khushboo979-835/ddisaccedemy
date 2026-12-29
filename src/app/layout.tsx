@@ -49,38 +49,29 @@ export default function RootLayout({
     >
       <head>
         {gtmId && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          />
+        )}
+        {gaId && (
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          />
+        )}
+        {(gtmId || gaId) && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-              }}
-            />
-          </>
+gtag('js', new Date());${gaId ? `\ngtag('config', '${gaId}');` : ""}`,
+            }}
+          />
         )}
       </head>
       <body className="min-h-screen bg-[#F8FAFF] text-[#0F172A] antialiased">
         <JsonLd data={getOrganizationJsonLd()} />
-
-        {gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${gaId}');`}
-            </Script>
-          </>
-        )}
 
         {metaPixelId && (
           <Script id="meta-pixel" strategy="afterInteractive">
