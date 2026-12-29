@@ -78,7 +78,7 @@ export const siteConfig = {
   },
   tracking: {
     gaId: process.env.NEXT_PUBLIC_GA_ID || "",
-    gtmId: process.env.NEXT_PUBLIC_GTM_ID || "",
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-TTHGZ9TQ",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   },
   patnaAreas: [

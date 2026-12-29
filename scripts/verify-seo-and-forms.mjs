@@ -36,7 +36,30 @@ async function run() {
       homeHtml.includes("https://www.instagram.com/ddisacademy?avpt=MWR6M3o3c2xpbXZ4Mw=="),
     "Footer/JSON-LD must include updated YouTube and Instagram URLs"
   );
+  const headHtml = homeHtml.slice(
+    homeHtml.indexOf("<head>"),
+    homeHtml.indexOf("</head>") + 7
+  );
+  assert.ok(
+    headHtml.includes("https://www.googletagmanager.com/gtm.js?id=GTM-TTHGZ9TQ") &&
+      headHtml.includes("gtag('js', new Date())"),
+    "<head> must include Google Tag Manager GTM-TTHGZ9TQ snippet"
+  );
   assert.ok(!homeHtml.includes("vercel.app"), "Homepage HTML must not leak vercel.app");
+
+  // 1a. /llms.txt check
+  const llmsRes = await fetch(`${BASE}/llms.txt`);
+  assert.equal(llmsRes.status, 200, "GET /llms.txt should return 200");
+  assert.ok(
+    (llmsRes.headers.get("content-type") || "").includes("text/plain"),
+    "/llms.txt must return text/plain"
+  );
+  const llmsTxt = await llmsRes.text();
+  assert.ok(
+    llmsTxt.includes("# DDIS Academy") &&
+      llmsTxt.includes("https://www.ddisacademy.com/courses"),
+    "/llms.txt must contain DDIS Academy info and official URLs"
+  );
 
   // 1b. Public /students route must return 200 OK (not blocked by /student middleware)
   for (const stuRoute of ["/students", "/students/aditya-kumar-patna"]) {
